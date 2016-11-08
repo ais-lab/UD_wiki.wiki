@@ -2,8 +2,6 @@
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
-[Qiita](http://qiita.com "UDの構成")
-
 ## UDの構成
 * 移動プラットフォーム (KUKA youbot)
  * 内部にコンピュータ(Ubuntu)
