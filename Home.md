@@ -1,5 +1,7 @@
 # Ubiquitous Display Wiki
 
+AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
+
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
 ## UDの構成
