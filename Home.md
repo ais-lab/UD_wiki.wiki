@@ -9,10 +9,15 @@ Welcome to the UD_wiki!
 
 * 移動プラットフォーム (KUKA youbot)
  * 内部にコンピュータ(Ubuntu)
-* Laser Range Finder (Hokuyo UTM-30LX)
+* Laser Range Finder(LRF) (Hokuyo UTM-30LX)
 * パンチルト機構つきプロジェクタ
  * プロジェクタ
  * サーボモータ (Robotis Dynamixel)
  * 雲台
 * 全体システム制御用コンピュータ (Intel NUC)
 
+#UDを使用する
+*UDを起動する
+##UDの各種機能を利用する
+
+#UDを開発する
