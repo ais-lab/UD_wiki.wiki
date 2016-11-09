@@ -4,6 +4,7 @@ AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
 利用方法，開発方法は右側のサイドバーのリンク先に記載されています．
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
+![youbot2](wiki/images/youbot.jpg)
 
 ## UDの構成
 * 移動プラットフォーム (KUKA youbot)
