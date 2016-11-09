@@ -4,7 +4,7 @@
 
 ###UDの各種機能を利用する
 * ROSとROS Bridgeのチュートリアル
-* 移動プラットフォームを利用する
+* [移動プラットフォームを利用する](移動プラットフォームを利用する)
 * LRFを利用する
 * パンチルト機構を利用する
 
@@ -13,6 +13,6 @@
  * 電源関連
  * 設計関連
 * ソフトウェア
- ** 通信などの全体構成
- * * [Ubuntu in youbot](Ubuntu-in-youbot)
- * * [XXXX in intel NUC](dummy-link)
+ * 通信などの全体構成
+ * [Ubuntu in youbot](Ubuntu-in-youbot)
+ * XXXX in Intel NUC
