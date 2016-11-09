@@ -1,6 +1,8 @@
 #UDを起動する
 
-youbotには内部にバッテリーが内蔵されています．その他の部品は別途電源を供給する必要があります．
+youbotには内部にバッテリーが内蔵されています．その他の部品は別途電源を供給する必要があります．  
+youbotについては公式wikiに起動方法が詳しく記載されています．  
+http://www.youbot-store.com/wiki/index.php/Main_Page
 
 ##youbotを起動する
 画像をはる．
