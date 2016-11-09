@@ -21,7 +21,7 @@ AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
 * UDを起動する
 
 ###UDの各種機能を利用する
-* ROS Bridgeによる通信チュートリアル
+* ROSとROS Bridgeのチュートリアル
 * 移動プラットフォームを利用する
 * LRFを利用する
 * パンチルト機構を利用する
