@@ -1,6 +1,5 @@
 
 ##UDを使用する
-* UDを起動する
 * [UDを起動する](UDを起動する)
 
 ###UDの各種機能を利用する
@@ -14,5 +13,6 @@
  * 電源関連
  * 設計関連
 * ソフトウェア
- * youbot内Ubuntu
- * Intel NUC内XXXX
+ ** 通信などの全体構成
+ * * [Ubuntu in youbot](Ubuntu-in-youbot)
+ * * [XXXX in intel NUC](dummy-link)
