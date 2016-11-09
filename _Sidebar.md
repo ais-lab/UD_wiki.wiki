@@ -13,6 +13,6 @@
  * 電源関連
  * 設計関連
 * ソフトウェア
- * 通信などの全体構成
+ * 通信構成
  * [Ubuntu in youbot](Ubuntu-in-youbot)
  * XXXX in Intel NUC
