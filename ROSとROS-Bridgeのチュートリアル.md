@@ -3,8 +3,7 @@ UDのシステムを構築しているROSとROS Bridgeについて簡単に説�
 UDの機能を利用する方法としては，ROSと直接連携する方法と，ROS Bridgeを用いて間接的に制御する方法があります．
 
 ##ROSの通信
-_ROSの通信関連の話を書きます_
-* NodeはTopicに対してMessageをPublish(配信)，Subscribe((購読)している
+* NodeはTopic(データパス)に対してMessageをPublish(配信)，Subscribe((購読)している
 
 ##ROS Bridgeによる通信
 ROS BridgeはROSパッケージであり，JSON形式のデータをやりとりすることで，ROSと通信ができます．
