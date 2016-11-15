@@ -1,5 +1,6 @@
 UDのシステムを構築しているROSとROS Bridgeについて簡単に説明します．
 詳しい説明は公式wikiなどを参考にしてください．
+
 UDの機能を利用する方法としては，ROSと直接連携する方法と，ROS Bridgeを用いて間接的に制御する方法があります．
 
 ##ROSの通信
@@ -18,12 +19,17 @@ TCP，UDP，websocketが対応しています．
 ###ROS側に命令を送信する
 送るデータはこのようなものです
 ```
+{ "op": "publish",
+  "topic": "/cmd_vel",
+  "type": "geometry_msgs/Twist"
+}
+```
+topic '/cmd_vel'に対してmessage'geometry_msgs/Twist'をpublish(配信)しています
+
+###ROS側からデータを受信する
+```
 { "op": "subscribe",
   "topic": "/cmd_vel",
   "type": "geometry_msgs/Twist"
 }
 ```
-XXXXXはXXXで～．
-
-###ROS側からデータを受信する
-XXXXです
