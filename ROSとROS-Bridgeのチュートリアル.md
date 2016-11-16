@@ -33,6 +33,7 @@ TCP，UDP，websocketが対応しています．
 
 つまり，通信ができる環境，機能があれば，OSやハードウェアに関係なくUDと通信できるようになります．
 例えば，スマートフォンからでもUDが制御可能となります．
+具体的な使い方は [rosbridgeを介してyoubotをキーボードから操作するためのPythonサンプル](https://github.com/gologius/YoubotControl/blob/master/Python/YoubotController.py) を参考にしてください．
 
 ###ROS側に命令を送信する
 送るデータはこのようなものです．内容は前述したコマンドなどを参考に自分で調べてください．主要なものは右のリンクに書いてあります．
