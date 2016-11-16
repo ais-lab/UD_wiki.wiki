@@ -6,6 +6,8 @@ UDの機能を利用する方法としては，ROSと直接連携する方法と
 ##ROSの通信
 * NodeはTopic(データパス)に対してMessageをPublish(配信)，Subscribe((購読)している
 
+###Topicの確認方法
+
 ##ROS Bridgeによる通信
 ROS BridgeはROSパッケージであり，JSON形式のデータをやりとりすることで，ROSと通信ができます．
 ROS側でサーバを立てて，そこに接続する形となります．
@@ -24,7 +26,7 @@ TCP，UDP，websocketが対応しています．
   "type": "geometry_msgs/Twist"
 }
 ```
-topic '/cmd_vel'に対してmessage'geometry_msgs/Twist'をpublish(配信)しています
+topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)しています
 
 ###ROS側からデータを受信する
 ```
