@@ -1,10 +1,7 @@
-##役割
-youbotの移動関連の制御.
-
 ##入っている(べき)ソフトウェア
 * ROS
+ * **youbot driver**
  * ROS Bridge
- * youbot driver
  * Hokuyo XXXXX
 
 ##重要ファイルの場所
