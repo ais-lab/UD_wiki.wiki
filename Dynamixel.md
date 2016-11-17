@@ -17,7 +17,8 @@ ros topic echo motor_states/dxl_tty1
 ただし，launchファイル内で，
 * 読みとるidの範囲が指定されている(id 1~30まで)
 * baud rateが指定(1000000)されている
-* USBのポートが指定されている(/dev/ttyUSB0, ```ls /dev/ttyUSB*```などで挿しているポートは調べられる)
+* USBのポートが指定されている(/dev/ttyUSB0 など, ```ls /dev/ttyUSB*```などで挿しているポートは調べられる)
+
 ので注意．
 また，```/dev/ttyUSB0```に権限がないとpermission denyで弾かれるので注意．
 
