@@ -16,7 +16,7 @@
  * 設計関連
 
 * 通信構成
-* [Ubuntu in youbot](Ubuntu-in-youbot)
- * youbot
+* Ubuntu in youbot
+ * [youbot](youbot)
 * XXXX in Intel NUC
  * [Dynamixel](Dynamixel)
