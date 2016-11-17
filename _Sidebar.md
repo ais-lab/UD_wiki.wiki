@@ -18,5 +18,6 @@
 * 通信構成
 * Ubuntu in youbot
  * [youbot](youbot)
+ * [LRF](LRF)
 * XXXX in Intel NUC
  * [Dynamixel](Dynamixel)
