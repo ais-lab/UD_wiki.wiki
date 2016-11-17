@@ -11,3 +11,29 @@ youbotの移動関連の制御.
 * 起動，終了時シェルスクリプト
  * _スクリプト貼ってもいいのかもしれない_
  * _パスをここにかく_
+
+##環境設定
+[youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
+にUbuntuのISOが配布されている(DLに登録が必要だが適当な捨てアドでOK)．
+特徴としては，最初からROSとyoubot用のROSパッケージが入っていることである．
+しかし，追加設定が必要な部分がある，OSが古い(12.04，2016年時点)などからイマイチである．
+パッケージのインストールもapt-getで普通にできるので，公式OSにこだわる必要はないと思われる．
+仮にOSを入れ直すなら，バージョンが新しいOS，ROSを入れるべきだろう．
+
+###諸注意
+ROSは入っているが，ROSパッケージをインストールするための設定はされていないので
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu precise main" > /etc/apt/sources.list.d/ros-latest.list'
+```
+して(※ preciseはUbutnu 12.04につけられたバージョン名．OSのバージョンに合わせて適宜変更してください)
+```
+wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
+```
+しないと，ros関連のパッケージをapt-getできないっぽい．
+つまり，ROS installのチュートリアルの部分をしないとダメ．
+
+これをしないと例えば，
+```
+sudo apt-get install ros-hydro-rosbridge-suite
+```
+ができない．
