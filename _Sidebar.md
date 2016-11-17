@@ -14,8 +14,9 @@
 * ハードウェア
  * 電源関連
  * 設計関連
-* ソフトウェア
- * 通信構成
- * [Ubuntu in youbot](Ubuntu-in-youbot)
- * XXXX in Intel NUC
+
+* 通信構成
+* [Ubuntu in youbot](Ubuntu-in-youbot)
+ * youbot
+* XXXX in Intel NUC
  * [Dynamixel](Dynamixel)
