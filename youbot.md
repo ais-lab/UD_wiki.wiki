@@ -11,7 +11,20 @@
  * あああああ
 _スクリプト貼ってもいいのかもしれない_
 
-##環境設定
+##トラブルシューティング
+* 非常停止ボタンが押されている
+* ```motor on```していない([UDを起動する](UDを起動する)を参照)
+* ノード```youbot_driver_ros_interface```が起動していない
+
+シェルスクリプトでPC起動時に起動しているはずですが，起動していない場合は
+```
+roslaunch youbot_driver_ros_interface youbot_driver.launch
+```
+で起動できます．
+* 設定ファイル
+
+##環境設定(参考)
+**※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
 ```
 sudo apt-get install ros-indigo-youbot-driver
 ```
@@ -25,7 +38,7 @@ roslaunch youbot_driver_ros_interface youbot_driver.launch
 rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
 ```
 をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
-エラーが出る場合は，[youbotを利用する#トラブルシューティング](youbotを利用する#トラブルシューティング)を参考にしてください．
+エラーが出る場合は，トラブルシューティングを参考にしてください．
 
 ###公式OSを使用する場合
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
