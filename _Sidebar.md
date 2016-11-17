@@ -6,7 +6,7 @@
 * [ROSとROS Bridgeのチュートリアル](ROSとROS Bridgeのチュートリアル)
 * [各種機能を利用する](各種機能を利用する)
 
-## UDを開発する
+## 詳細情報
 * ハードウェア
  * 電源関連
  * 設計関連
@@ -15,5 +15,7 @@
 * Ubuntu in youbot
  * [youbot](youbot)
  * [LRF](LRF)
+ * [SLAM](SLAM)
 * XXXX in Intel NUC
- * [Dynamixel](Dynamixel)
+ * [Dynamixel (パンチルト機構)](Dynamixel)
+ * [プロジェクタ](プロジェクタ)
