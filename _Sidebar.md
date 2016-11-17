@@ -18,3 +18,4 @@
  * 通信構成
  * [Ubuntu in youbot](Ubuntu-in-youbot)
  * XXXX in Intel NUC
+ * [Dynamixel](Dynamixel)
