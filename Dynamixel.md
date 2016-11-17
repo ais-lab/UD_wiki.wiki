@@ -21,13 +21,8 @@ ros topic echo motor_states/dxl_tty1
 ので注意．
 また，```/dev/ttyUSB0```に権限がないとpermission denyで弾かれるので注意．
 
-
-
-
-
 ##設定方法
-
-
+上記のように，launchファイルのパラメータを変更することで，大体の設定が可能である．
 
 ##制御
 _値の読み書き，座標変換の話_
