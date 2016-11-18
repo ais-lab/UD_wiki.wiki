@@ -21,13 +21,29 @@ roslaunch dynamixel_controllers controller_manager.launch
 ```
 でコントローラーを起動し，その後別ターミナルで，
 ```
-ros topic echo motor_states/dxl_tty1
+ros topic echo motor_states/XXX
 ```
-をして，idやpositionが出力されればOK．**dxl_tty1はlaunchファイルの設定によって変わるので注意**
+をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
 
 ###読み取り
+トピック```motor_states/XXX```をsubscribeすればよい
 
 ###書き込み
+launchファイルを新たに起動する必要がある．
+具体的には
+```
+<launch>
+    <!-- Start tilt joint controller -->
+    <rosparam file="$(find my_dynamixel_tutorial)/tilt.yaml" command="load"/>
+    <node name="tilt_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
+          args="--manager=dxl_manager
+                --port pan_tilt_port
+                tilt_controller"
+          output="screen"/>
+</launch>
+```
+となる．
+
 
 
 ##トラブルシューティング
