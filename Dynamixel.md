@@ -1,9 +1,13 @@
 
 ##設定方法
+参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
 ###通信関連
-baud rate
+```aaa.aaa.launch```が通信関連の設定となる．特に注意する点は
+* baud rate. 使用するDynamixelと同じ値にする
+* "/dev/ttyUSBX"． ```ls /dev/ttyUSB*```でUSB2Dynamixel(USBの透明コネクタ)が挿してある場所を特定する．
 
-###DYnamixel関連上記のように，launchファイルのパラメータを変更することで，大体の設定が可能である．
+###Dynamixel関連
+上記のように，launchファイルのパラメータを変更することで，大体の設定が可能である．
 
 
 ##制御
