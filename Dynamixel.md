@@ -31,11 +31,12 @@ ros topic echo motor_states/XXX
 ###命令送信
 launchファイル```bbb.launch```を新たに起動する必要がある．
 
-起動後，トピックに対して
+起動後，topic```XXXXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．
+例えば，
 ```
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
-をするとDynaxmielが動く．
+をするとDynaxmielが動く．-1は一回のみ送信するオプションである．
 
 ##トラブルシューティング
 * ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
