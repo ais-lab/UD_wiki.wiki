@@ -35,17 +35,51 @@ ros topic echo motor_states/XXX
 をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
 
 ###データ受信
-トピック```motor_states/XXX```をsubscribeすればよい
+トピック```motor_states/XXXXX```をsubscribeすればよい
 
 ###命令送信
 launchファイル```bbb.launch```を新たに起動する必要がある．
 
-起動後，topic```XXXXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
-例えば，
+起動後，topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
+XXXXXはccc.yamlで指定したcontroller名が入る．
+例えば，ccc.yamlが
+```
+tilt_controller:
+    controller:
+        package: dynamixel_controllers
+        module: joint_position_controller
+        type: JointPositionController
+    joint_name: tilt_joint
+    joint_speed: 2.0
+    motor:
+        id: 3
+        init: 512
+        min: 0
+        max: 2048
+
+pan_controller:
+    controller:
+        package: dynamixel_controllers
+        module: joint_position_controller
+        type: JointPositionController
+    joint_name: pan_joint
+    joint_speed: 2.0
+    motor:
+        id: 4
+        init: 512
+        min: 0
+        max: 2048
+```
+だった場合，
 ```
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
-をするとDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
+をするとid=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
+id=4のDynamixelを動かしたければ，
+```
+rostopic pub -1 /pan_controller/command std_msgs/Float64 -- 1.5
+```
+となる．
 
 ##トラブルシューティング
 * ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
