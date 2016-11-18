@@ -11,11 +11,12 @@
 * ハードウェア
  * 電源関連
  * 設計関連
+* XXXX in Intel NUC
+ * [システム全体制御](システム全体制御)
+ * [座標管理](座標管理)
+ * [Dynamixel (パンチルト機構)](Dynamixel)
+ * [プロジェクタ](プロジェクタ)
 * [Ubuntu in youbot](Ubuntu_in_youbot)
  * [youbot](youbot)
  * [LRF](LRF)
  * [SLAM](SLAM)
-* XXXX in Intel NUC
- * [座標管理](座標管理)
- * [Dynamixel (パンチルト機構)](Dynamixel)
- * [プロジェクタ](プロジェクタ)
