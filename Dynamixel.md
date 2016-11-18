@@ -8,15 +8,18 @@
 である．
 
 ###aaa.launch
+USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．
 注意点としては，
-* baud rate. 使用するDynamixelと同じ値にする
-* "/dev/ttyUSBX"． ```ls /dev/ttyUSB*```でUSB2Dynamixel(USBの透明コネクタ)が挿してある場所を特定する．
-* etc
+* baud_rate : 使用するDynamixelと同じ値にする
+* port_name : ```ls /dev/ttyUSB*```でUSB2Dynamixel(USBの透明コネクタ)が挿してある場所を特定し，その場所を記述する．
 である．
 
 ###bbb.launch
+上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．
+Dynamixelへ**命令を送る際に**必要となる．
 
 ###ccc.yaml
+使用するDynamixelのidや関節の制御範囲を指定するファイル．
 一つのDynamixelにつき，一つのコントローラが必要っぽい？
 
 ##制御
