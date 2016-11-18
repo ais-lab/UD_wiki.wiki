@@ -74,7 +74,7 @@ ros topic echo motor_states/XXX
 ```
 rostopic echo /pan_controller/state
 ```
-でデータの内容を確認できる．
+でid＝4のDynamixelのデータの内容を確認できる．
 
 ###命令送信
 データ受信の場合と同様に，```bbb.launch```を起動しておく必要がある．
