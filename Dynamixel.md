@@ -15,7 +15,7 @@
 
 ##制御
 ###動作確認
-[UDを起動する](UDを起動する)で起動している状態で，
+[UDを起動する](UDを起動する)で電源を供給している状態で，
 ```
 roslaunch dynamixel_controllers controller_manager.launch
 ```
@@ -25,10 +25,10 @@ ros topic echo motor_states/XXX
 ```
 をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
 
-###読み取り
+###データ受信
 トピック```motor_states/XXX```をsubscribeすればよい
 
-###書き込み
+###命令送信
 launchファイル```bbb.launch```を新たに起動する必要がある．
 
 起動後，トピックに対して
