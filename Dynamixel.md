@@ -4,6 +4,7 @@
 設定ファイルは
 * ```aaa/aaa/aaa.aaa.launch```
 * ```aaa/aaa/aaa.aaa/aaa.bbb.launch```
+* ```~~.yaml```
 である．
 
 注意点としては，
