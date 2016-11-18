@@ -13,8 +13,21 @@
 である．
 
 ##制御
-_値の読み書き，座標変換の話_
-読み取る場合は
+###動作確認
+[UDを起動する](UDを起動する)で起動している状態で，
+```
+roslaunch dynamixel_controllers controller_manager.launch
+```
+でコントローラーを起動し，その後別ターミナルで，
+```
+ros topic echo motor_states/dxl_tty1
+```
+をして，idやpositionが出力されればOK．**dxl_tty1はlaunchファイルの設定によって変わるので注意**
+
+###読み取り
+
+###書き込み
+
 
 ##トラブルシューティング
 * ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
@@ -30,13 +43,3 @@ ROSパッケージをインストール
 sudo apt-get install ros-XXXX-dynamixel-motor
 ```
 XXXXはrosのバージョン．
-
-動作確認する場合は，[UDを起動する](UDを起動する)で起動している状態で，
-```
-roslaunch dynamixel_controllers controller_manager.launch
-```
-でコントローラーを起動し，その後別ターミナルで，
-```
-ros topic echo motor_states/dxl_tty1
-```
-をして，idやpositionが出力されればOK．
