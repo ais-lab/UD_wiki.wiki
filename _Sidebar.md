@@ -11,8 +11,7 @@
  * 電源関連
  * 設計関連
 
-* [通信構成](通信構成)
-* Ubuntu in youbot
+* [Ubuntu in youbot](Ubuntu_in_youbot)
  * [youbot](youbot)
  * [LRF](LRF)
  * [SLAM](SLAM)
