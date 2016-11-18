@@ -5,7 +5,7 @@ AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
-## UDを構成する部品
+## Ubiwuitous Display(UD)を構成する部品
 * 全体システム制御用コンピュータ (Intel NUC)
 * 移動プラットフォーム (KUKA youbot)
  * 内部にコンピュータ(Ubuntu)
