@@ -20,29 +20,8 @@ Dynamixelへ**命令を送る際に**必要となる．
 
 ###ccc.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
-一つのDynamixelにつき，一つのコントローラが必要っぽい？
-
-##制御
-###動作確認
-[UDを起動する](UDを起動する)で電源を供給している状態で，
-```
-roslaunch dynamixel_controllers controller_manager.launch
-```
-でコントローラーを起動し，その後別ターミナルで，
-```
-ros topic echo motor_states/XXX
-```
-をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
-
-###データ受信
-トピック```motor_states/XXXXX```をsubscribeすればよい
-
-###命令送信
-launchファイル```bbb.launch```を新たに起動する必要がある．
-
-起動後，topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
-XXXXXはccc.yamlで指定したcontroller名が入る．
-例えば，ccc.yamlが
+一つのDynamixelにつき，一つのコントローラが必要なようだ．
+例えば，
 ```
 tilt_controller:
     controller:
@@ -70,16 +49,43 @@ pan_controller:
         min: 0
         max: 2048
 ```
-だった場合，
+とする必要がある．
+
+##制御
+###動作確認
+[UDを起動する](UDを起動する)で電源を供給している状態で，
+```
+roslaunch dynamixel_controllers controller_manager.launch
+```
+でコントローラーを起動し，その後別ターミナルで，
+```
+ros topic echo motor_states/XXX
+```
+をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
+
+###データ受信
+動作確認のように，motor_states/XXXをsubscribeすれば一応データは取得できる．
+
+詳細にデータを取りたい場合は別のトピックをsubscribeしたほうが良い？
+
+まず，```bbb.launch```を起動しておく必要がある．
+起動後，topic```XXXX/state```をsubscribeする．
+例えば，
+```
+rostopic echo /pan_controller/state
+```
+でデータの内容を確認できる．
+
+###命令送信
+データ受信の場合と同様に，```bbb.launch```を起動しておく必要がある．
+
+起動後，topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
+XXXXXはccc.yamlで指定したcontroller名が入る．
+ccc.yamlの例だと，
 ```
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
 をするとid=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
-id=4のDynamixelを動かしたければ，
-```
-rostopic pub -1 /pan_controller/command std_msgs/Float64 -- 1.5
-```
-となる．
 
 ##トラブルシューティング
 * ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
