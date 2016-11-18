@@ -29,22 +29,13 @@ ros topic echo motor_states/XXX
 トピック```motor_states/XXX```をsubscribeすればよい
 
 ###書き込み
-launchファイルを新たに起動する必要がある．
-具体的には
-```
-<launch>
-    <!-- Start tilt joint controller -->
-    <rosparam file="$(find my_dynamixel_tutorial)/tilt.yaml" command="load"/>
-    <node name="tilt_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
-          args="--manager=dxl_manager
-                --port pan_tilt_port
-                tilt_controller"
-          output="screen"/>
-</launch>
-```
-となる．
+launchファイル```bbb.launch```を新たに起動する必要がある．
 
-
+起動後，トピックに対して
+```
+rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
+```
+をするとDynaxmielが動く．
 
 ##トラブルシューティング
 * ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
