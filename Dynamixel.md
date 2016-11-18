@@ -2,16 +2,22 @@
 参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
 
 設定ファイルは
-* ```aaa/aaa/aaa.aaa.launch```
-* ```aaa/aaa/aaa.aaa/aaa.bbb.launch```
-* ```~~.yaml```
+* ```aaa/aaa.launch```
+* ```bbb/bbb.launch```
+* ```ccc/ccc.yaml```
 である．
 
+###aaa.launch
 注意点としては，
 * baud rate. 使用するDynamixelと同じ値にする
 * "/dev/ttyUSBX"． ```ls /dev/ttyUSB*```でUSB2Dynamixel(USBの透明コネクタ)が挿してある場所を特定する．
 * etc
 である．
+
+###bbb.launch
+
+###ccc.yaml
+一つのDynamixelにつき，一つのコントローラが必要っぽい？
 
 ##制御
 ###動作確認
