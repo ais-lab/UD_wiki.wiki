@@ -16,5 +16,6 @@
  * [LRF](LRF)
  * [SLAM](SLAM)
 * XXXX in Intel NUC
+ * [座標管理](座標管理)
  * [Dynamixel (パンチルト機構)](Dynamixel)
  * [プロジェクタ](プロジェクタ)
