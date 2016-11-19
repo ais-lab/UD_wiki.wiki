@@ -4,8 +4,8 @@
  * GUIと```interfaces```の両方で設定すると競合しておかしくなるので注意
 
 ##入っている(べき)ソフトウェア
-*ROS
- *ros-youbot-driver
+* ROS
+ * ros-youbot-driver
 
 ##ROS関連の必要な設定
 全体システム制御用のNUCと通信するために以下の設定が必要
