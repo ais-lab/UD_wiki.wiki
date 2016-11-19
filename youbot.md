@@ -26,7 +26,7 @@ roslaunch youbot_driver_ros_interface youbot_driver.launch
 で起動できます．
 * 設定ファイル
 
-##環境設定(参考)
+##環境設定
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
 ```
 sudo apt-get install ros-indigo-youbot-driver
