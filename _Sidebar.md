@@ -21,6 +21,6 @@
     * [LRF](LRF)
     * [SLAM](SLAM)
 
-## ROSパッケージとその役割
+## 重要なROSパッケージとその役割
 * URDF: ロボットの構成を記述する
 * [Navigation: SLAMとナビゲーション](ROS-Navigationスタック)
