@@ -20,3 +20,7 @@
     * [youbot](youbot)
     * [LRF](LRF)
     * [SLAM](SLAM)
+
+## ROSパッケージとその役割
+* URDF: ロボットの構成を記述する
+* Navigation: SLAMとナビゲーション
