@@ -1,11 +1,17 @@
 # Ubiquitous Display Wiki
 
-AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．  
+AIS研究室で開発されているUbiquitous Display (UD) の開発用Wikiです．  
 利用方法，開発方法は右側のサイドバーのリンク先に記載されています．
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
-## Ubiwuitous Display(UD)を構成する部品
+## UDとは何か？
+TODO: UDとは何かを説明せよ。
+
+## UDがプラットフォームとして提供する具体的な機能
+TODO: UDを使ってアプリケーションを実装する開発者向けに、UDが提供できる機能を具体的に列挙せよ。
+
+## UDを構成する部品
 * 全体システム制御用コンピュータ (Intel NUC)
 * 移動プラットフォーム (KUKA youbot)
  * 内部にコンピュータ(Ubuntu)
