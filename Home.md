@@ -14,6 +14,7 @@ AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
  * プロジェクタ
  * サーボモータ (Robotis Dynamixel)
  * 雲台
+* Kinect
 * 電源関連
  * DC-ACコンバータ (DC100V→AC100V)
  * DC-DCコンバータ (DC100V→DC12V)
