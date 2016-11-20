@@ -23,4 +23,4 @@
 
 ## ROSパッケージとその役割
 * URDF: ロボットの構成を記述する
-* [Navigation: SLAMとナビゲーション](ROS: Navigationスタック)
+* [Navigation: SLAMとナビゲーション](ROS:Navigationスタック)
