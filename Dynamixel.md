@@ -5,6 +5,7 @@
 * ```ccc/ud_pantilt.yaml```
 * ```aaa/ud_dx_controller_manager.launch```
 * ```bbb/ud_dx_controller_joints.launch```
+
 である．
 
 ###ud_pantilt.yaml
@@ -12,12 +13,12 @@
 一つのDynamixelにつき，一つのコントローラが必要なようだ．
 例えば，
 ```
-tilt_controller:
+pan_controller:
     controller:
         package: dynamixel_controllers
         module: joint_position_controller
         type: JointPositionController
-    joint_name: tilt_joint
+    joint_name: pan_joint
     joint_speed: 2.0
     motor:
         id: 3
@@ -25,12 +26,12 @@ tilt_controller:
         min: 0
         max: 2048
 
-pan_controller:
+tilt_controller:
     controller:
         package: dynamixel_controllers
         module: joint_position_controller
         type: JointPositionController
-    joint_name: pan_joint
+    joint_name: tilt_joint
     joint_speed: 2.0
     motor:
         id: 4
@@ -41,7 +42,23 @@ pan_controller:
 とする必要がある．ここでのコントローラー名(pan_controller)はlaunchファイルで指定することになる．
 
 ###ud_dx_controller_manager.launch
-USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．
+USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．例としては，
+```
+<!-- -*- mode: XML -*- -->
+<launch>
+    <node name="dynamixel_manager" pkg="dynamixel_controllers" type="controller_m$        <rosparam>
+            namespace: dxl_manager
+            serial_ports:
+                pan_tilt_port:
+                    port_name: "/dev/ttyUSB1"
+                    baud_rate: 1000000
+                    min_motor_id: 1
+                    max_motor_id: 25
+                    update_rate: 20
+        </rosparam>
+    </node>
+</launch>
+```
 特に注意して設定する値としては，
 * baud_rate : 使用するDynamixelと同じ値にする
 * port_name : ```ls /dev/ttyUSB*```でUSB2Dynamixelが挿してある場所を特定し，その場所を記述する．
@@ -49,7 +66,24 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 である．
 
 ###ud_dx_controller_joints.launch
-上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．
+上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
+```
+<launch>
+    <rosparam file="../config/ud_pantilt.yaml" command="load"/>
+    <node name="pan_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
+          args="--manager=dxl_manager
+                --port pan_tilt_port
+                pan_controller"
+          output="screen"/>
+
+    <node name="tilt_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
+          args="--manager=dxl_manager
+                --port pan_tilt_port
+                tilt_controller"
+          output="screen"/>
+</launch>
+```
+となる．
 * ```rosparam file= "XXXX.yaml"```
 * args内```port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
 * args内```pan_contorller```(最後のパラメータ) : .yamlと同じ
