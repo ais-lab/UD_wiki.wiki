@@ -64,14 +64,13 @@ roslaunch dynamixel_controllers controller_manager.launch
 ```
 ros topic echo motor_states/XXX
 ```
-をして，idやpositionが出力されればOK．**XXXはlaunchファイルの設定によって変わるので注意**
+をして，idやpositionが出力されれば接続は正常にされている．**XXXはlaunchファイルの設定によって変わるので注意**
 
 ###データ受信
 動作確認のように，motor_states/XXXをsubscribeすれば一応データは取得できる．
+しかし，このままでは座標変換などができないため，別の方法を記載する．
 
-詳細にデータを取りたい場合は別のトピックをsubscribeしたほうが良い？
-
-まず，```bbb.launch```を起動しておく必要がある．
+まず，```ud_dx_controller_manager.launch```と```ud_dx_controller_joints.launch```を```roslaunch```しておく必要がある．
 起動後，topic```XXXX/state```をsubscribeする．
 例えば，
 ```
@@ -80,11 +79,11 @@ rostopic echo /pan_controller/state
 でid＝4のDynamixelのデータの内容を確認できる．
 
 ###命令送信
-データ受信の場合と同様に，```bbb.launch```を起動しておく必要がある．
+データ受信の場合と同様に，二つのlaunchファイルを起動しておく．
 
 起動後，topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
 XXXXXはccc.yamlで指定したcontroller名が入る．
-ccc.yamlの例だと，
+ud_pantilt.yamlの例だと，
 ```
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
