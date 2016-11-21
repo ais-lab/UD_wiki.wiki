@@ -2,23 +2,25 @@
 参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
 
 設定ファイルは
-* ```aaa/aaa.launch```
-* ```bbb/bbb.launch```
-* ```ccc/ccc.yaml```
+* ```aaa/ud_dx_controller_manager.launch```
+* ```bbb/ud_dx_controller_joints.launch```
+* ```ccc/ud_pantilt.yaml```
 である．
 
-###aaa.launch
+###ud_dx_controller_manager.launch
 USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．
-注意点としては，
+特に注意して設定する値としては，
 * baud_rate : 使用するDynamixelと同じ値にする
 * port_name : ```ls /dev/ttyUSB*```でUSB2Dynamixel(USBの透明コネクタ)が挿してある場所を特定し，その場所を記述する．
 である．
 
-###bbb.launch
-上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．
-Dynamixelへ**命令を送る際に**必要となる．
+###ud_dx_controller_joints.launch
+上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．
+* ```rosparam file= "XXXX.yaml"```
+* args内```port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
+* args内```pan_contorller```(最後のパラメータ) : .yamlと同じ
 
-###ccc.yaml
+###ud_pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
 一つのDynamixelにつき，一つのコントローラが必要なようだ．
 例えば，
@@ -49,7 +51,7 @@ pan_controller:
         min: 0
         max: 2048
 ```
-とする必要がある．
+とする必要がある．ここでのコントローラー名(pan_controller)はlaunchファイルで指定することになる．
 
 ##利用方法
 ###動作確認
