@@ -90,17 +90,6 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 * args内```pan_contorller```(最後のパラメータ) : .yamlと同じ
 
 ##利用方法
-###動作確認
-[UDを起動する](UDを起動する)で電源を供給している状態で，
-```
-roslaunch dynamixel_controllers controller_manager.launch
-```
-でコントローラーを起動し，その後別ターミナルで，
-```
-ros topic echo motor_states/XXX
-```
-をして，idやpositionが出力されれば接続は正常にされている．**XXXはlaunchファイルの設定によって変わるので注意**
-
 ###データ受信
 動作確認のように，motor_states/XXXをsubscribeすれば一応データは取得できる．
 しかし，このままでは座標変換などができないため，別の方法を記載する．
@@ -129,6 +118,9 @@ rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 * USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
 * Dynamixelに電源供給されているか
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
+* launchファイル内のargsのmanager,conrtollerの名称が正しいか
+* ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
+* 下記の動作確認をしてみる
 
 ##環境構築
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
@@ -138,3 +130,14 @@ ROSパッケージをインストール
 sudo apt-get install ros-XXXX-dynamixel-motor
 ```
 XXXXはrosのバージョン．
+
+###動作確認
+[UDを起動する](UDを起動する)で電源を供給している状態で，
+```
+roslaunch dynamixel_controllers controller_manager.launch
+```
+でコントローラーを起動し，その後別ターミナルで，
+```
+ros topic echo motor_states/XXX
+```
+をして，idやpositionが出力されれば接続は正常にされている．**XXXはlaunchファイルの設定によって変わるので注意**
