@@ -83,9 +83,10 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
           output="screen"/>
 </launch>
 ```
-となる．
-* ```rosparam file= "XXXX.yaml"```
-* args内```port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
+となる．注意点としては
+* ```rosparam file="../config/ud_pantilt.yaml"``` ： yamlファイルを指定
+* args内```--manager``` : ud_dx_controller_manager.launchのnamespaceと同じにする
+* args内```--port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
 * args内```pan_contorller```(最後のパラメータ) : .yamlと同じ
 
 ##利用方法
