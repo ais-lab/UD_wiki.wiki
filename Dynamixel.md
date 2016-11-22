@@ -3,8 +3,8 @@
 
 設定ファイルは
 * ```ccc/ud_pantilt.yaml```
-* ```aaa/ud_dx_controller_manager.launch```
-* ```bbb/ud_dx_controller_joints.launch```
+* ```aaa/ud_dxl_manager.launch```
+* ```bbb/ud_dxl_controller.launch```
 
 である．
 
@@ -41,7 +41,7 @@ tilt_controller:
 ```
 とする必要がある．ここでのコントローラー名(pan_controller)はlaunchファイルで指定することになる．
 
-###ud_dx_controller_manager.launch
+###ud_dxl_manager.launch
 USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．例としては，
 ```
 <!-- -*- mode: XML -*- -->
@@ -65,7 +65,7 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 
 である．
 
-###ud_dx_controller_joints.launch
+###ud_dxl_controller.launch
 上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
 ```
 <launch>
