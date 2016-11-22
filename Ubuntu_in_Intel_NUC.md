@@ -1,6 +1,6 @@
 ##入っている(べき)ソフトウェア
 * ROS
- * ros-brigde
+ * rosbrigde-suite
 
 ##必要な設定
 
