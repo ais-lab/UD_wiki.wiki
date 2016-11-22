@@ -114,7 +114,8 @@ rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 をするとid=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
 
 ##トラブルシューティング
-* ```/dev/ttyUSBXXX```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
+* ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
+  * 解決策 ： ```sudo chmod 6666 /dev/ttyUSB*```
 * USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
 * Dynamixelに電源供給されているか
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
