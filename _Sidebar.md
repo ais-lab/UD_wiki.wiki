@@ -11,7 +11,7 @@
 * ハードウェア
     * 電源関連
     * 設計関連
-* XXXX in Intel NUC
+* [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
     * [システム全体制御](システム全体制御)
     * [座標管理](座標管理)
     * [Dynamixel (パンチルト機構)](Dynamixel)
