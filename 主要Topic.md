@@ -1,17 +1,11 @@
-##利用できる機能
-* UDとしての機能
- * UDの移動
- * UDの位置推定
- * 任意位置への投影 (未実装)
- * 自律ロボットとしての運用 (最終目標)
-* データ取得
- * プロジェクタの姿勢推定 (未実装)
- * LRFのデータ取得
-* etc...
+Topicの確認方法については[ROSとROS Bridgeのチュートリアル#topicの確認方法](ROSとROS Bridgeのチュートリアル#topicの確認方法)を参考にしてください．
 
-##ROS Bridgeによる利用方法
-###youbot
+##UDの姿勢
+tf joint state
+###Dynaxmielの角度
+dynamixel
 
-###LRF
+##UDの自己位置
+slam関連
 
-###ROS
+##LRFの値
