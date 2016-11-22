@@ -9,4 +9,25 @@
 
 ##ROS関連の必要な設定
 全体システム制御用のNUCと通信するために以下の設定が必要
-_だれかかいて_
+
+* ```~/.bashrc```
+
+～～が可能となる
+```
+##############################################3
+# for ROS
+##############################################3
+source /opt/ros/indigo/setup.bash
+source ~/catkin_ws/devel/setup.bash
+alias cw='cd ~/catkin_ws'
+alias cs='cd ~/catkin_ws/src'
+alias cm='cd ~/catkin_ws && catkin_make'
+
+# export YOUBOTDIR=/home/youbot/youbot_driver
+
+# rosという文字列を含むプロセスをkillする
+alias roskillall='sh ~/roskillall.sh'
+
+# RVizを開くための環境変数の設定
+export LIBGL_ALWAYS_SOFTWARE=1
+```
