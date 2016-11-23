@@ -7,7 +7,7 @@ Navigationは以下の機能を提供するROSスタックです。
 * ナビゲーション: ロボットの行き先の座標を指定してやると、そこに行くための車輪への命令などをやってくれる。
 
 多くのロボット製品に、それ専用の既製Navigationスタックが提供されています（[一覧](http://wiki.ros.org/navigation/RobotsUsingNavStack)）。
-youbot用のものもあります（http://wiki.ros.org/youbot_navigation）。
+youbot用のものもあります（http://wiki.ros.org/youbot_navigation ）。
 
 しかし、多数のパッケージが絡む大規模なシステムであるため、活用するためにはそれなりの学習が必要だと思います。
 
