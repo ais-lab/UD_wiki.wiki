@@ -1,4 +1,5 @@
 * [Home](home)
+* [最近更新されたページ](https://github.com/ais-lab/UD_wiki/wiki/_history)
 * [開発用リポジトリ](https://github.com/ais-lab/ubiquitous_display)
 
 ##UDを使用する
