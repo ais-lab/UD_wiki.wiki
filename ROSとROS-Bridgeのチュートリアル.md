@@ -36,7 +36,7 @@ TCP，UDP，websocketが対応しています．
 具体的な使い方は [rosbridgeを介してyoubotをキーボードから操作するためのPythonサンプル](https://github.com/gologius/YoubotControl/blob/master/Python/YoubotController.py) を参考にしてください．
 
 ###ROS側に命令を送信する
-送るデータはこのようなものです．内容は前述したコマンドなどを参考に自分で調べてください．主要なものは右のリンクに書いてあります．
+例えば，送るデータはこのようなものになります．
 ```
 { "op": "publish",
   "topic": "/cmd_vel",
@@ -44,6 +44,7 @@ TCP，UDP，websocketが対応しています．
 }
 ```
 topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)しています
+内容は前述したコマンドなどを参考に自分で調べてください．主要なTopicは右のリンクに書いてあります．
 
 ###ROS側からデータを受信する
 ```
@@ -52,3 +53,4 @@ topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)し�
   "type": "geometry_msgs/Twist"
 }
 ```
+_あとで書きます_
