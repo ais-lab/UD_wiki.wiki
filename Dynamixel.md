@@ -2,9 +2,10 @@
 参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
 
 設定ファイルは
-* ```ccc/ud_pantilt.yaml```
+* ```000/ud_pantilt.yaml```
 * ```aaa/ud_dxl_manager.launch```
 * ```bbb/ud_dxl_controller.launch```
+* ```ccc/ud_dxl_joint_state_publisher.launch```
 
 である．
 
@@ -88,6 +89,10 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 * args内```--manager``` : ud_dx_controller_manager.launchのnamespaceと同じにする
 * args内```--port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
 * args内```pan_contorller```(最後のパラメータ) : .yamlと同じ
+
+
+###ud_dxl_joint_state_publisher.launch
+_あとで書きます_
 
 ##利用方法
 ###データ受信
