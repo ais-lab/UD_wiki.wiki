@@ -1,6 +1,7 @@
 * [Home](home)
 * [最近更新されたページ](https://github.com/ais-lab/UD_wiki/wiki/_history)
 * [開発用リポジトリ](https://github.com/ais-lab/ubiquitous_display)
+* [画像のアップロードと表示方法](画像のアップロードと表示方法)
 
 ##UDを使用する
 * [UDを起動する](UDを起動する)
