@@ -101,8 +101,8 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 
 ##利用方法
 ###データ受信
-動作確認のように，motor_states/XXXをsubscribeすれば一応データは取得できる．
-しかし，このままでは座標変換などができないため，別の方法を記載する．
+動作確認のように，motor_states/XXXをsubscribeすれば**一応**データは取得できる．
+しかし，このままではパースの必要や座標変換などに支障があるため，別の方法を記載する．
 
 まず，```ud_dx_controller_manager.launch```と```ud_dx_controller_joints.launch```を```roslaunch```しておく必要がある．
 起動後，topic```XXXX/state```をsubscribeする．
