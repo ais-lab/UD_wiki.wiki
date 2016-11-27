@@ -1,8 +1,9 @@
 ##入っている(べき)ソフトウェア
 * ROS
- * rosbrigde-suite
+ * rosbrigde_suite
+ * dynamixel_motor
 
-##必要な設定
+##設定
 
 ###通信
 * ipアドレス : 192.168.100.XX
