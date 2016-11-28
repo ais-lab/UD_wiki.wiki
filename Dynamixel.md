@@ -1,5 +1,7 @@
-## 設定方法
 参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
+
+## 設定方法
+**下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 設定ファイルは
 * ```config/ud_pantilt.yaml```
@@ -8,8 +10,6 @@
 * ```launch/ud_dxl_joint_state_publisher.launch```
 
 である．
-
-**下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 ###ud_pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
