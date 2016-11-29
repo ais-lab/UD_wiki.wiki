@@ -102,12 +102,18 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 つまり，変換が必要になる．よって，このlaunchファイルで変換用のノードを起動している．
 
 ##利用方法
+以下のコマンドを実行する．
+```
+roslaunch ud_dx_controller_manager.launch &
+roslaunch ud_dx_controller_joint.launch &
+```
+順番はmanagerが先である．
+
 ###データ受信
 動作確認のように，motor_states/XXXをsubscribeすれば**一応**データは取得できる．
 しかし，このままではパースの必要や座標変換などに支障があるため，別の方法を記載する．
 
-まず，```ud_dx_controller_manager.launch```と```ud_dx_controller_joints.launch```を```roslaunch```しておく必要がある．
-起動後，topic```XXXX/state```をsubscribeする．
+topic```XXXX/state```をsubscribeする．
 例えば，
 ```
 rostopic echo /pan_controller/state
@@ -115,9 +121,7 @@ rostopic echo /pan_controller/state
 でid＝4のDynamixelのデータの内容を確認できる．
 
 ###命令送信
-データ受信の場合と同様に，二つのlaunchファイルを起動しておく．
-
-起動後，topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
+topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
 XXXXXはccc.yamlで指定したcontroller名が入る．
 ud_pantilt.yamlの例だと，
 ```
