@@ -2,6 +2,8 @@
 * ROS
  * rosbrigde_suite
  * dynamixel_motor
+ * hokuyo_node
+ * hector_slam
 
 ##設定
 
