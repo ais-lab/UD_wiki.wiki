@@ -8,20 +8,51 @@ KUKA社の全方向移動ロボット．公式Wikiに大抵のことは載って
 研究室独自仕様として，**非常停止ボタン**が搭載されている．
 
 ##設定
-* 起動時シェルスクリプト
-* xxxx
+* /opt/ros_indigo/share/youbot_driver/config/
 
-##トラブルシューティング
-* 非常停止ボタンが押されている
-* ```motor on```していない([UDを起動する](UDを起動する)を参照)
-* ノード```youbot_driver_ros_interface```が起動していない
+このフォルダ内に設定ファイルがある.
+**基本的に設定ファイルを触る必要はない**が，一か所だけ変更が必要な部分があったため，記載しておく．
 
-シェルスクリプトでPC起動時に起動しているはずですが，起動していない場合は
+###youbot_ethercat.cfg
+```
+[EtherCAT]
+EthernetDevice = eth1
+EtherCATUpdateRate_[usec] = 1000
+EtherCATTimeout_[usec] = 500      #timeout value in us for tx frame to return to rx
+MaximumNumberOfEtherCATErrors = 100
+MailboxTimeout_[usec] = 200
+BaseJointControllerName = TMCM-174
+BaseJointControllerNameAlternative = TMCM-1632
+ManipulatorJointControllerName = TMCM-KR-841
+ManipulatorJointControllerNameAlternative = TMCM-1610
+```
+初期状態の際に，```EthernetDevice```をeth0からeth1に変更する必要があるかもしれない．
+
+##使用方法
+**管理者になった状態で以下を実行する．**つまり，
+```
+sudo su -
+```
+を実行しておく．
+
 ```
 roslaunch youbot_driver_ros_interface youbot_driver.launch
 ```
-で起動できます．
-* 設定ファイル
+をして，ノードを起動する．この際youbotの車輪が若干動くので，起動したかどうか視認できる．
+
+###動作確認
+```
+rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
+```
+をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
+
+##トラブルシューティング
+* 非常停止ボタンが押されている
+* ```motor on```していない
+ * [UDを起動する](UDを起動する)を参照して起動する
+* ノード```youbot_driver_ros_interface```が起動していない
+* ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
+ * ```sudo su -```した状態でroslaunchしてください
 
 ##環境設定
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
@@ -29,16 +60,6 @@ roslaunch youbot_driver_ros_interface youbot_driver.launch
 sudo apt-get install ros-indigo-youbot-driver
 ```
 してパッケージをインストールする．
-動作確認する場合は，```roscore```している状態で，
-```
-roslaunch youbot_driver_ros_interface youbot_driver.launch
-```
-を立ち上げる．次に，別のターミナルを立ち上げて，
-```
-rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
-```
-をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
-エラーが出る場合は，トラブルシューティングを参考にしてください．
 
 ###公式OSを使用する場合
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
@@ -62,6 +83,6 @@ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 
 これをしないと例えば，
 ```
-sudo apt-get install ros-hydro-rosbridge-suite
+sudo apt-get install ros-xxxx-rosbridge-suite
 ```
 ができない．
