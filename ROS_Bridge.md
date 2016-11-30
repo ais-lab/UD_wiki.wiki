@@ -15,7 +15,7 @@
 ```
 roslaunch rosbridge_server rosbridge_tcp.launch　&
 ```
-その後の方法は[ROSとROS Bridgeのチュートリアル](https://github.com/ais-lab/UD_wiki/wiki/ROS%E3%81%A8ROS-Bridge%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB)を参考にしてください
+その後の方法は[[ROSとROS Bridgeのチュートリアル]]を参考にしてください
 
 ###動作確認
 以下のコマンドを実行
