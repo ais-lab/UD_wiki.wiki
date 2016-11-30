@@ -23,15 +23,17 @@ TODO: UDを使ってアプリケーションを実装する開発者向けに、
 * ROSのインストール手順中の **「sources.listを設定する」** では **「Ubuntu 14.04 (Trusty)」** のほうを実行してください。また、 **「4種類のデフォルト構成」** のうち **「すべてのデスクトップ環境のインストール」** のほうを実行してください。
 
 ## ubiquitous_displayパッケージのインストール
-TODO: 説明が不正確かもしれないので、実際に使えるようにする方法を書け。
 
 インストールの手順は、Github上のリポジトリをダウンロードし、catkin開発用のディレクトリに配置して `catkin_make` するという流れです。具体的には以下のコマンドを実行してください。
 
 ```
 cd ~/catkin_ws/src
 git clone https://github.com/ais-lab/ubiquitous_display
+git clone https://github.com/arebgun/dynamixel_motor
 catkin_make
 rospack profile
+cd ~/catkin_ws/
+rosdep install ubiquitous_display
 ```
 
 次に、正しくインストールされているかどうかを確認しよう。
