@@ -45,7 +45,7 @@ tilt_controller:
 のようにする必要がある．ここでのコントローラー名(pan_controller)は，後にlaunchファイルで使用する．
 
 ###ud_dxl_manager.launch
-USBとDynamixelとの通信関連をするノードを起動するlaunchファイル．例としては，
+USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
 ```
 <!-- -*- mode: XML -*- -->
 <launch>
@@ -71,7 +71,7 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 である．
 
 ###ud_dxl_controller.launch
-上記で起動したノードを用いて，Dynamixelへの命令を受け付けるノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
+上記で起動したノードを用いて，Dynamixelの制御用ノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
 ```
 <launch>
     <rosparam file="../config/ud_pantilt.yaml" command="load"/>
@@ -94,15 +94,15 @@ USBとDynamixelとの通信関連をするノードを起動するlaunchファ�
 * args内```--port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
 * args内```pan_contorller```(最後のパラメータ) : .yaml内のcontroller名と同じ
 
-
 ###ud_dxl_joint_state_publisher.launch
 **tf(座標管理)を利用するために**必要なノードを起動するためのlaunchファイルである．
+
 上記で使用している```dynamixel_motor```のノードは```dynamixel_msgs/JointState```型のmessageをpublishしているが，
 tfに対応しているmessageは```sensor_msgs/JointState```である．
-つまり，変換が必要になる．よって，このlaunchファイルで変換用のノードを起動している．
+つまり、変換が必要になるため、このlaunchファイルで変換用のノードを起動している．
 
 ##利用方法
-以下のコマンドを実行する．
+以下のコマンドを実行し、ノードを起動する．
 ```
 roslaunch ud_dx_controller_manager.launch &
 roslaunch ud_dx_controller_joint.launch &
@@ -153,7 +153,7 @@ XXXXはrosのバージョン．
 ```
 roslaunch dynamixel_controllers controller_manager.launch
 ```
-でコントローラーを起動し，その後別ターミナルで，
+でmanagerを起動し，その後別ターミナルで，
 ```
 ros topic echo motor_states/XXX
 ```
