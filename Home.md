@@ -5,13 +5,41 @@ AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
-## Ubiquitous Displayとは
+# Ubiquitous Displayとは
 Ubiquitous Display(**UD**)とは、移動プラットフォーム上にパンチルト機構を持つプロジェクタを搭載することで、どのような場所にでも情報を投影することが可能なロボットである。
 
 ## UDがプラットフォームとして提供する具体的な機能
 TODO: UDを使ってアプリケーションを実装する開発者向けに、UDが提供できる機能を具体的に列挙せよ。例えば、「目的地の座標を与えるだけでそこまで自律的に移動させることができる」などです。
 
-## UDを構成する部品
+# インストール方法
+[ubiquitous_display ROSパッケージ](https://github.com/ais-lab/ubiquitous_display)のインストール方法を説明します。
+
+## 推奨環境
+* OS: Ubuntu 14.04 (Trusty)
+* ROS Indigo
+
+## ROS開発環境の構築
+まず [ROS Indigo の Ubuntu へのインストール](http://wiki.ros.org/ja/ROS/Tutorials/InstallingandConfiguringROSEnvironment) に従って、ROS　Indigoをフルインストールし、catkin開発環境を準備してください。
+* ROSのインストール手順中の **sources.listを設定する** では **Ubuntu 14.04 (Trusty)** のほうを実行してください。また、 **4種類のデフォルト構成** のうち **すべてのデスクトップ環境のインストール** のほうを実行してください。
+
+## ubiquitous_displayパッケージのインストール
+TODO: 説明が不完全なため、正確な方法を書け。
+Github上のリポジトリをダウンロードし、catkin開発用のディレクトリに配置して `katkin_make` することでインストールします。具体的には以下のコマンドを実行してください。
+
+```
+cd ~/catkin_ws/src
+git clone https://github.com/ais-lab/ubiquitous_display
+catkin_make
+rospack profile
+```
+
+次に、正しくインストールされているかどうかを確認しよう。
+```
+rospack find ubiquitous_display
+```
+を実行したときに、○○（TODO: 実際の出力を書け）と表示されたなら、インストールに成功しています。
+
+# UDを構成する部品
 * 全体システム制御用コンピュータ (Intel NUC)
 * 移動プラットフォーム (KUKA youbot)
  * 内部にコンピュータ(Ubuntu)
