@@ -1,12 +1,12 @@
 # Ubiquitous Display Wiki
 
-AIS研究室で開発されているUbiquitous Display (UD) の開発用Wikiです．  
+AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．  
 利用方法，開発方法は右側のサイドバーのリンク先に記載されています．
 
 ![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
 
-## UDとは何か？
-TODO: UDとは何かを説明せよ。
+## Ubiquitous Displayとは
+Ubiquitous Display(**UD**)とは、移動プラットフォーム上にパンチルト機構を持つプロジェクタを搭載することで、どのような場所にでも情報を投影することが可能なロボットである。
 
 ## UDがプラットフォームとして提供する具体的な機能
 TODO: UDを使ってアプリケーションを実装する開発者向けに、UDが提供できる機能を具体的に列挙せよ。例えば、「目的地の座標を与えるだけでそこまで自律的に移動させることができる」などです。
