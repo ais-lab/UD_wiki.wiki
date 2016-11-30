@@ -104,6 +104,8 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 つまり、変換が必要になるため、このlaunchファイルで変換用のノードを起動している．
 
 ##利用方法
+事前に```sudo chmod 6666 /dev/ttyUSB*```（*は自分で調べること）でUSBの読み書き権限を取得しておく必要がある
+
 以下のコマンドを実行し、ノードを起動する．
 ```
 roslaunch ud_dx_controller_manager.launch &
@@ -130,6 +132,9 @@ ud_pantilt.yamlの例だと，
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
 をするとid=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
+
+###座標変換
+_あとで書きます_
 
 ##トラブルシューティング
 * ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
