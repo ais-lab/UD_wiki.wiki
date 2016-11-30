@@ -14,12 +14,20 @@
 ```
 roslaunch rosbridge_server rosbridge_tcp.launch　&
 ```
-利用方法は[ROSとROS Bridgeのチュートリアル](ROSとROS Bridgeのチュートリアル)を参考にしてください
+その後の方法は[ROSとROS Bridgeのチュートリアル](ROSとROS Bridgeのチュートリアル)を参考にしてください
+
+###動作確認
+以下のコマンドを実行
+```
+rosrun turtlesim turtlesim_node
+```
+その後、
+_あとで書きます_
 
 ##トラブルシューティング
 * 通信できない
  * ポート番号の確認
-　*　ネットワークが死んでいないか
+ * ネットワークが死んでいないか
 
 ##環境構築
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
