@@ -20,7 +20,7 @@ TODO: UDを使ってアプリケーションを実装する開発者向けに、
 
 ## ROS開発環境の構築
 まず [ROS Indigo の Ubuntu へのインストール](http://wiki.ros.org/ja/ROS/Tutorials/InstallingandConfiguringROSEnvironment) に従って、ROS　Indigoをフルインストールし、catkin開発環境を準備する必要があります。
-* ROSのインストール手順中の **sources.listを設定する** では **Ubuntu 14.04 (Trusty)** のほうを実行してください。また、 **4種類のデフォルト構成** のうち **すべてのデスクトップ環境のインストール** のほうを実行してください。
+* ROSのインストール手順中の **「sources.listを設定する」** では **「Ubuntu 14.04 (Trusty)」** のほうを実行してください。また、 **「4種類のデフォルト構成」** のうち **「すべてのデスクトップ環境のインストール」** のほうを実行してください。
 
 ## ubiquitous_displayパッケージのインストール
 TODO: 説明が不完全なため、正確な方法を書け。
