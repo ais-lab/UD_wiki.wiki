@@ -15,14 +15,14 @@
     * 設計関連
 * [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
     * [システム全体制御](システム全体制御)
+    * [ROS Bridge](ROS_Bridge)
     * [座標管理](座標管理)
     * [Dynamixel (パンチルト機構)](Dynamixel)
     * [プロジェクタ](プロジェクタ)
-    * [ROS Bridge](ROS_Bridge)
-* [Ubuntu in youbot](Ubuntu_in_youbot)
-    * [youbot](youbot)
     * [LRF](LRF)
     * [SLAM](SLAM)
+* [Ubuntu in youbot](Ubuntu_in_youbot)
+    * [youbot](youbot)
 
 ## 重要なROSパッケージとその役割
 * URDF: ロボットの構成を記述する
