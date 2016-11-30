@@ -48,12 +48,14 @@ tilt_controller:
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
 ```
 <!-- -*- mode: XML -*- -->
+
 <launch>
-    <node name="dynamixel_manager" pkg="dynamixel_controllers" type="controller_m$        <rosparam>
+    <node name="dynamixel_manager" pkg="dynamixel_controllers" type="controller_manager.py" required="true" output="screen">
+        <rosparam>
             namespace: dxl_manager
             serial_ports:
                 pan_tilt_port:
-                    port_name: "/dev/ttyUSB1"
+                    port_name: "/dev/ttyUSB0"
                     baud_rate: 1000000
                     min_motor_id: 1
                     max_motor_id: 25
