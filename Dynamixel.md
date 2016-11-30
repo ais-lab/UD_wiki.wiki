@@ -4,14 +4,14 @@
 **下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 設定ファイルは
-* ```config/ud_pantilt.yaml```
-* ```launch/ud_dxl_manager.launch```
-* ```launch/ud_dxl_controller.launch```
-* ```launch/ud_dxl_joint_state_publisher.launch```
+* ```config/pantilt.yaml```
+* ```launch/pantilt_dxl_manager.launch```
+* ```launch/pantilt_dxl_controller.launch```
+* ```launch/pantilt_dxl_joint_state_publisher.launch```
 
 である．
 
-###ud_pantilt.yaml
+###pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
 一つのDynamixelにつき，一つのコントローラを用意する必要がある．
 例えば二つのDynamixelを制御したければ，
@@ -44,7 +44,7 @@ tilt_controller:
 ```
 のようにする必要がある．ここでのコントローラー名(pan_controller)は，後にlaunchファイルで使用する．
 
-###ud_dxl_manager.launch
+###pantilt_dxl_manager.launch
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
 ```
 <!-- -*- mode: XML -*- -->
@@ -72,11 +72,11 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 
 である．
 
-###ud_dxl_controller.launch
+###pantilt_dxl_controller.launch
 上記で起動したノードを用いて，Dynamixelの制御用ノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
 ```
 <launch>
-    <rosparam file="../config/ud_pantilt.yaml" command="load"/>
+    <rosparam file="../config/pantilt.yaml" command="load"/>
     <node name="pan_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
           args="--manager=dxl_manager
                 --port pan_tilt_port
@@ -91,12 +91,12 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 </launch>
 ```
 となる．注意点としては
-* ```rosparam file="../config/ud_pantilt.yaml"``` ： yamlファイルを指定
-* args内```--manager``` : ud_dx_controller_manager.launchのnamespaceと同じにする
-* args内```--port pantilt_port``` : ud_dx_controller_manager.launchで指定したポート名と同じにする
+* ```rosparam file="XXXXXX/pantilt.yaml"``` ： yamlファイルを指定
+* args内```--manager``` : pantilt_dx_controller_manager.launchのnamespaceと同じにする
+* args内```--port pantilt_port``` : ud_dxl_manager.launchで指定したポート名と同じにする
 * args内```pan_contorller```(最後のパラメータ) : .yaml内のcontroller名と同じ
 
-###ud_dxl_joint_state_publisher.launch
+###pantilt_dxl_joint_state_publisher.launch
 **tf(座標管理)を利用するために**必要なノードを起動するためのlaunchファイルである．
 
 上記で使用している```dynamixel_motor```のノードは```dynamixel_msgs/JointState```型のmessageをpublishしているが，
@@ -106,12 +106,17 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 ##利用方法
 事前に```sudo chmod 6666 /dev/ttyUSB*```（*は自分で調べること）でUSBの読み書き権限を取得しておく必要がある
 
-以下のコマンドを実行し、ノードを起動する．
+[UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
 ```
-roslaunch ud_dx_controller_manager.launch &
-roslaunch ud_dx_controller_joint.launch &
+roslaunch pantilt_dx_controller_manager.launch &
+roslaunch pantilt_dx_controller_joint.launch &
 ```
 順番はmanagerが先である．
+###動作確認
+```
+rostopic echo /motor_states/pan_tilt_port
+```
+をして，idやpositionが出力されれば接続は正常にされている．```pan_tilt_port```はlaunchファイルの設定によって変わるので注意
 
 ###データ受信
 動作確認のように，motor_states/XXXをsubscribeすれば**一応**データは取得できる．
@@ -154,14 +159,3 @@ ROSパッケージをインストール
 sudo apt-get install ros-XXXX-dynamixel-motor
 ```
 XXXXはrosのバージョン．
-
-###動作確認
-[UDを起動する](UDを起動する)で電源を供給している状態で，
-```
-roslaunch dynamixel_controllers controller_manager.launch
-```
-でmanagerを起動し，その後別ターミナルで，
-```
-ros topic echo motor_states/XXX
-```
-をして，idやpositionが出力されれば接続は正常にされている．**XXXはlaunchファイルの設定によって変わるので注意**
