@@ -160,14 +160,13 @@ rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 _あとで書きます_
 
 ##トラブルシューティング
-* ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (XXXは番号)
+* ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
   * 解決策 ： ```sudo chmod 6666 /dev/ttyUSB*```
 * USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
 * Dynamixelに電源供給されているか
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
 * launchファイル内のargsのmanager,conrtollerの名称が正しいか
 * ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
-* 下記の動作確認をしてみる
 
 ##環境構築
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
