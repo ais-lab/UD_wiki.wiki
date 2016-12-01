@@ -49,7 +49,7 @@ rospack find ubiquitous_display
 * Laser Range Finder(LRF) (Hokuyo UTM-30LX)
 * パンチルト機構つきプロジェクタ
  * プロジェクタ
- * サーボモータ (Robotis Dynamixel)
+ * サーボモータ (Robotis Dynamixel MX-64)
  * 雲台
 * Kinect
 * 電源関連
