@@ -187,7 +187,13 @@ sudo apt-get install ros-XXXX-dynamixel-motor
 ```
 XXXXはrosのバージョン．
 
-次に，https://github.com/RobotRose/dynamixel_joint_state_publisher からsrc内の```dynamixel_joint_state_publisher.py```
-をコピーして，```scripts/dynamixel_joint_state_publisher.py```に配置する．
+次に，
+```
+git clone https://github.com/RobotRose/dynamixel_joint_state_publisher
+```
+をしてdynamixel_joint_state_publisherをubiquitous_displayと同じディレクトリに配置する．
+```
+rospack find dynamixel_joint_state_publisher
+```
+でフルパスが表示され，Errorと出力されなければOK．
 
-.pyファイルに実行権限を付与する必要があるみたいなので，```chmod 755 dynamixel_joint_state_publisher.py````などで対処する．
