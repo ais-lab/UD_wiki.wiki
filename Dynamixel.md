@@ -65,8 +65,6 @@ tilt_controller:
 ###pantilt_dxl_manager.launch
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
 ```
-<!-- -*- mode: XML -*- -->
-
 <launch>
     <node name="dynamixel_manager" pkg="dynamixel_controllers" type="controller_manager.py" required="true" output="screen">
         <rosparam>
@@ -115,11 +113,23 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 * args内```pan_contorller```(最後のパラメータ) : .yaml内のcontroller名と同じ
 
 ###pantilt_dxl_joint_state_publisher.launch
-**tf(座標管理)を利用するために**必要なノードを起動するためのlaunchファイルである．
+tf(座標管理)を利用するために必要なノードを起動するためのlaunchファイルである．
 
 上記で使用している```dynamixel_motor```のノードは```dynamixel_msgs/JointState```型のmessageをpublishしているが，
 tfに対応しているmessageは```sensor_msgs/JointState```である．
 つまり、変換が必要になるため、このlaunchファイルで変換用のノードを起動している．
+
+```
+<?xml version="1.0"?>
+<launch>
+    <!-- Start the Dynamixel Joint States Publisher -->
+    <node name="dynamixel_joint_states_publisher" pkg="ubiquitous_display" type="dynamixel_joint_state_publisher.py" output="screen">
+        <rosparam>
+            joint_controllers: ['pan_controller', 'tilt_controller']
+       </rosparam>
+   </node>
+</launch>
+```
 
 ##利用方法
 事前に```sudo chmod 6666 /dev/ttyUSB*```（*は自分で調べること）でUSBの読み書き権限を取得しておく必要がある
@@ -179,3 +189,5 @@ XXXXはrosのバージョン．
 
 次に，https://github.com/RobotRose/dynamixel_joint_state_publisher からsrc内の```dynamixel_joint_state_publisher.py```
 をコピーして，```scripts/dynamixel_joint_state_publisher.py```に配置する．
+
+.pyファイルに実行権限を付与する必要があるみたいなので，```chmod 755 dynamixel_joint_state_publisher.py````などで対処する．
