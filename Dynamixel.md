@@ -177,6 +177,5 @@ sudo apt-get install ros-XXXX-dynamixel-motor
 ```
 XXXXはrosのバージョン．
 
-次に，https://github.com/RobotRose/dynamixel_joint_state_publisher から
-src内の```dynamixel_joint_state_publisher.py```
-をコピーしてくる．
+次に，https://github.com/RobotRose/dynamixel_joint_state_publisher からsrc内の```dynamixel_joint_state_publisher.py```
+をコピーして，```scripts/dynamixel_joint_state_publisher.py```に配置する．
