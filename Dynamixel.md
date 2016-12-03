@@ -1,4 +1,8 @@
-参考 http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
+参考 
+* ROS 
+ * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
+* Dynamixel 
+ * http://support.robotis.com/jp/product/dynamixel/mx_series/mx-64.htm
 
 ##Pan-Tilt機構
 プロジェクタの姿勢を変形させるための機構．横と縦の首振り(pan, tilt)が可能である．二つのDynamixelにより実現されている．
@@ -22,12 +26,17 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 **下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 設定ファイルは
+* ```launch/start_dynamixel.launch```
 * ```config/pantilt.yaml```
 * ```launch/pantilt_dxl_manager.launch```
 * ```launch/pantilt_dxl_controller.launch```
 * ```launch/pantilt_dxl_joint_state_publisher.launch```
 
 である．
+
+##start_dynamixel.launch
+後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
+ファイル名変更や起動ファイルを追加する場合は，このファイルを変更する必要がある．
 
 ###pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
