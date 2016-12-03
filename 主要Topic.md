@@ -1,4 +1,4 @@
-Topicの確認方法については[ROSとROS Bridgeのチュートリアル#topicの確認方法](ROSとROS Bridgeのチュートリアル#topicの確認方法)を参考にしてください．
+Topicの確認，配信方法については[ROSとROS Bridgeのチュートリアル#topicの確認方法](ROSとROS Bridgeのチュートリアル#topicの確認方法)を参考にしてください．
 
 ##UDの姿勢
 * tf
@@ -11,10 +11,10 @@ Topicの確認方法については[ROSとROS Bridgeのチュートリアル#top
  * Dynaxixelの生データが得られる
 * /pan_controller/state
 * /tilt_controller/state
- * Dynamixelの＝＝が得られる
+ * Dynamixelの(TODO:)が得られる
 * /pan_controller/command
 * /tilt_controller/command
- * コマンド受付用．このTopicに～～をpublishする
+ * コマンド受付用．このTopicに(TODO:)をpublishする
 
 ##UDの自己位置
 slam関連
