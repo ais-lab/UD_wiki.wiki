@@ -51,7 +51,7 @@ rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
  * [UDを起動する](UDを起動する)を参照して起動する
 * ノード```youbot_driver_ros_interface```が起動していない
 * ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
- * ```sudo su -```した状態でroslaunchしてください
+ * ```sudo su -```した状態でroslaunchしてください．もし解決したなら，環境設定のコマンドを参考にして設定しなおしてください
 
 ##環境設定
 **※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
