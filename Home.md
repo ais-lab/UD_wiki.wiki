@@ -33,6 +33,7 @@ git clone https://github.com/RobotRose/dynamixel_joint_state_publisher
 cd ~/catkin_ws/
 catkin_make
 rospack profile
+rosdep update
 rosdep install ubiquitous_display
 ```
 
