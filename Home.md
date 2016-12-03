@@ -37,11 +37,15 @@ rosdep update
 rosdep install ubiquitous_display
 ```
 
-次に、正しくインストールされているかどうかを確認しよう。
+次に、正しくインストールされているかどうかを確認してみましょう。
 ```
 rospack find ubiquitous_display
 ```
-を実行したときに、○○（TODO: 実際の出力を書け）と表示されたなら、インストールに成功しています。
+を実行したときに、
+```
+/home/USER_NAME/catkin_ws/src/ubiquitous_display
+```
+と表示されたなら、インストールに成功しています（実際には `USER_NAME` はあなたのユーザ名になります）。
 
 # UDを構成する部品
 * 全体システム制御用コンピュータ (Intel NUC)
