@@ -29,16 +29,15 @@ ManipulatorJointControllerNameAlternative = TMCM-1610
 初期状態の際に，```EthernetDevice```をeth0からeth1に変更する必要があるかもしれない．
 
 ##使用方法
-**管理者になった状態で以下を実行する．**つまり，
-```
-sudo su -
-```
-を実行しておく．
-
 ```
 roslaunch youbot_driver_ros_interface youbot_driver.launch
 ```
 をして，ノードを起動する．この際youbotの車輪が若干動くので，起動したかどうか視認できる．
+```
+[FATAL] [1480756679.768424163]: Not enough ethercat slaves were found to create a YouBotManipulator!
+[ERROR] [1480756679.768743807]: Arm "youbot-manipulator" could not be initialized.
+```
+というエラーが出るが，マニピュレータ(ロボットアーム)は搭載していないので問題なし(ロボットアームが別売りされている)
 
 ###動作確認
 ```
@@ -60,6 +59,13 @@ rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
 sudo apt-get install ros-indigo-youbot-driver
 ```
 してパッケージをインストールする．
+その後，以下のコマンドを実行する．
+```
+sudo setcap cap_net_raw+ep /opt/ros/indigo/lib/youbot_driver_ros_interface/youbot_driver_ros_interface
+sudo ldconfig /opt/ros/indigo/lib
+```
+これをしないと管理者の状態，つまり```sudo su -```をした状態でないと動かない．
+このコマンドを打つことで通常通りroslaunchができる．
 
 ###公式OSを使用する場合
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
