@@ -26,7 +26,7 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 **下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 設定ファイルは
-* ```launch/start_dynamixel.launch```
+* ```launch/start_pantilt_dxl.launch```
 * ```config/pantilt.yaml```
 * ```launch/pantilt_dxl_manager.launch```
 * ```launch/pantilt_dxl_controller.launch```
@@ -34,7 +34,7 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 
 である．
 
-###start_dynamixel.launch
+###start_pantilt_dxl.launch
 後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
 ファイル名変更や起動ファイルを追加する場合は，このファイルを変更する必要がある．
 
