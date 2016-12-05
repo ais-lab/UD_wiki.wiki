@@ -199,7 +199,7 @@ rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
 
 ###座標変換
-_あとで書きます_
+[座標管理](座標管理)で説明しています．
 
 ##トラブルシューティング
 * ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
