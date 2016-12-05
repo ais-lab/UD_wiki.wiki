@@ -30,6 +30,7 @@ TODO: UDを使ってアプリケーションを実装する開発者向けに、
 cd ~/catkin_ws/src
 git clone https://github.com/ais-lab/ubiquitous_display
 git clone https://github.com/RobotRose/dynamixel_joint_state_publisher
+git clone https://github.com/resibots/teleop_youbot
 cd ~/catkin_ws/
 catkin_make
 rospack profile
