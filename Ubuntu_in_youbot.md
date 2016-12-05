@@ -1,6 +1,12 @@
 ##入っている(べき)ソフトウェア
 * ROS
  * ros-youbot-driver
+ * ros-indigo-joystick-drivers ※
+ * ros-indigo-teleop-twist-joy ※
+* ROS - git clone経由
+ *  teleop_youbot ※ (https://github.com/resibots/teleop_youbot)
+
+※joypad(gamepad)操作用．
 
 ##必要な設定
 
