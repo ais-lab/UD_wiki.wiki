@@ -10,9 +10,7 @@
 * [ROSプログラミング](ROSプログラミング)
 
 ## 詳細情報
-* ハードウェア
-    * [電源関連](電源関連)
-    * [設計関連](設計関連)
+* [開発環境の構築](開発環境の構築)
 * [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
     * [システム全体制御](システム全体制御)
     * [ROS Bridge](ROS_Bridge)
@@ -23,6 +21,9 @@
     * [SLAM](SLAM)
 * [Ubuntu in youbot](Ubuntu_in_youbot)
     * [youbot](youbot)
+* ハードウェア
+    * [電源関連](電源関連)
+    * [設計関連](設計関連)
 
 ## 重要なROSパッケージとその役割
 * URDF: ロボットの構成を記述する
