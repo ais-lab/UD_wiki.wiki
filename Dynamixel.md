@@ -69,7 +69,7 @@ tilt_controller:
         min: 0
         max: 2048
 ```
-のようにする必要がある．ここでのコントローラー名(pan_controller)は，後にlaunchファイルで使用する．
+のようにする必要がある．ここでのコントローラー名(`pan_controller, tilt_controller`)は，後にlaunchファイルで使用する．
 
 ###pantilt_dxl_manager.launch
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
@@ -91,17 +91,16 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 ```
 となる．
 
-特に注意して設定する値としては，
+特に注意して設定する値を以下に記述する．
+* pan_tilt_port : この名前はtopic名に影響する
 * baud_rate : 使用するDynamixelと同じ値にする
-* port_name : ```ls /dev/ttyUSB*```でUSB2Dynamixelが挿してある場所を特定し，その場所を記述する．
-
-である．
+* port_name : `ls /dev/ttyUSB*`でUSB2Dynamixelが挿してある場所を特定し，その場所を記述する．
 
 ###pantilt_dxl_controller.launch
 上記で起動したノードを用いて，Dynamixelの制御用ノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
 ```
 <launch>
-    <rosparam file="../config/pantilt.yaml" command="load"/>
+    <rosparam file="$(find ubiquitous_display)/config/pantilt.yaml" command="load"/>
     <node name="pan_controller_spawner" pkg="dynamixel_controllers" type="controller_spawner.py"
           args="--manager=dxl_manager
                 --port pan_tilt_port
@@ -116,10 +115,10 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 </launch>
 ```
 となる．注意点としては
-* ```rosparam file="XXXXXX/pantilt.yaml"``` ： yamlファイルを指定
+* `file="$(find ubiquitous_display)/config/pantilt.yaml"` ： ファイル名を指定
 * args内```--manager``` : pantilt_dx_controller_manager.launchのnamespaceと同じにする
-* args内```--port pantilt_port``` : ud_dxl_manager.launchで指定したポート名と同じにする
-* args内```pan_contorller```(最後のパラメータ) : .yaml内のcontroller名と同じ
+* args内```--port pantilt_port``` : ud_dxl_manager.launchで指定した名前と同じにする
+* args内```pan_contorller or tilt_controller```(最後のパラメータ) : pantilt.yaml内のcontroller名と同じ
 
 ###pantilt_dxl_joint_state_publisher.launch
 tf(座標管理)を利用するために必要なノードを起動するためのlaunchファイルである．
@@ -130,9 +129,9 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 
 ```
 <?xml version="1.0"?>
-<launch>
+<launch>    
     <!-- Start the Dynamixel Joint States Publisher -->
-    <node name="dynamixel_joint_states_publisher" pkg="ubiquitous_display" type="dynamixel_joint_state_publisher.py" output="screen">
+    <node name="dynamixel_joint_states_publisher" pkg="dynamixel_joint_state_publisher" type="dynamixel_joint_state_publisher.py" output="screen">       
         <rosparam>
             joint_controllers: ['pan_controller', 'tilt_controller']
        </rosparam>
@@ -141,25 +140,50 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 ```
 
 ##利用方法
-事前に```sudo chmod 6666 /dev/ttyUSB*```（*は自分で調べること）でUSBの読み書き権限を取得しておく必要がある
-
 [UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
 ```
-roslaunch pantilt_dx_controller_manager.launch &
-roslaunch pantilt_dx_controller_joint.launch &
+roslaunch ubiquitous_display start_dynamixel.launch 
 ```
-順番はmanagerが先である．
+
 ###動作確認
+以下のコマンドを実行する．
 ```
 rostopic echo /motor_states/pan_tilt_port
 ```
-をして，idやpositionが出力されれば接続は正常にされている．```pan_tilt_port```はlaunchファイルの設定によって変わるので注意
+以下のようにidやpositionが出力されれば接続は正常にされている．```pan_tilt_port```はlaunchファイルの設定によって変わるので注意
+```
+---
+motor_states: 
+  - 
+    timestamp: 1480925479.47
+    id: 3
+    goal: 1501
+    position: 1058
+    error: -443
+    speed: 0
+    load: 0.0
+    voltage: 11.7
+    temperature: 39
+    moving: False
+  - 
+    timestamp: 1480925479.47
+    id: 5
+    goal: 731
+    position: 733
+    error: 2
+    speed: 0
+    load: 0.0
+    voltage: 11.8
+    temperature: 40
+    moving: False
+---
+```
 
 ###データ受信
-動作確認のように，motor_states/XXXをsubscribeすれば**一応**データは取得できる．
+動作確認のように，`motor_states/pan_tilt_port`をsubscribeすれば一応データは取得できる．
 しかし，このままではパースの必要や座標変換などに支障があるため，別の方法を記載する．
 
-topic```XXXX/state```をsubscribeする．
+別の方法は，```pan_controller/state```をsubscribeする．
 例えば，
 ```
 rostopic echo /pan_controller/state
@@ -167,13 +191,12 @@ rostopic echo /pan_controller/state
 でid＝4のDynamixelのデータの内容を確認できる．
 
 ###命令送信
-topic```XXXX/command```に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
-XXXXXはccc.yamlで指定したcontroller名が入る．
-ud_pantilt.yamlの例だと，
+topic`pan_controller/command`または`tilt_controller/command`に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
+以下のコマンドを実行することで動作確認ができる．
 ```
 rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
 ```
-をするとid=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
+id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
 
 ###座標変換
 _あとで書きます_
