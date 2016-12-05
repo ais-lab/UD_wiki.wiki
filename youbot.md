@@ -45,6 +45,14 @@ rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
 ```
 をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
 
+###joypadを使用した操作
+joypad(またはgamepad，ゲームのコントローラーみたいなもの)を使用して，youbotを操作したい場合は，以下のコマンドを実行する．
+```
+roslaunch teleop_youbot teleop_omnigrasper.launch
+```
+Logicool F710なら「LT」を押しながらスティック操作で動かせる．
+なお他のjoypadの場合だと押すボタンが違う可能性があるため注意．
+
 ##トラブルシューティング
 * 非常停止ボタンが押されている
 * ```motor on```していない
@@ -53,38 +61,7 @@ rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
 * ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
  * ```sudo su -```した状態でroslaunchしてください．もし解決したなら，環境設定のコマンドを参考にして設定しなおしてください
 
-##環境設定
-**※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
-```
-sudo apt-get install ros-indigo-youbot-driver
-```
-してパッケージをインストールする．
-その後，以下のコマンドを実行する．
-```
-sudo setcap cap_net_raw+ep /opt/ros/indigo/lib/youbot_driver_ros_interface/youbot_driver_ros_interface
-sudo ldconfig /opt/ros/indigo/lib
-```
-これをしないと管理者の状態，つまり```sudo su -```をした状態でないと動かない．
-このコマンドを打つことで通常通りroslaunchができる．
-
-###joypadを使用する場合
-joypad(またはgamepad，ゲームのコントローラーみたいなもの)を使用して，youbotを操作したい場合は，
-```
-sudo apt-get install ros-indigo-joystick-drivers
-sudo apt-get install ros-indigo-teleop-twist-joy 
-cd ~/catkin_ws/src 
-git clone https://github.com/resibots/teleop_youbot
-```
-をして必要なものをすべてインストールする.その後
-```
-roslaunch youbot_driver_ros_interface youbot_driver.launch &
-roslaunch teleop_youbot teleop_omnigrasper.launch &
-```
-する．
-Logicool F710ならLTを押しながらスティック操作で動かせる．
-その他のものでも，どこかのボタンを押しながらスティック操作で動かせる(だろう)
-
-###公式OSを使用する場合
+###(参考)公式OS
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
 にUbuntuのISOが配布されている(DLに登録が必要だが適当な捨てアドでOK)．
 特徴としては，最初からROSとyoubot用のROSパッケージが入っていることである．
@@ -101,8 +78,8 @@ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu precise main" > /etc/ap
 ```
 wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 ```
-しないと，ros関連のパッケージをapt-getできないっぽい．
-つまり，ROS installのチュートリアルの部分をしないとダメ．
+しないと，ros関連のパッケージをapt-getできない．
+つまり，ROS installのチュートリアルの部分をしなければならない．
 
 これをしないと例えば，
 ```
