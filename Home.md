@@ -3,7 +3,7 @@
 AIS研究室で開発されているUbiquitous Displayの開発用Wikiです．  
 利用方法，開発方法は右側のサイドバーのリンク先に記載されています．
 
-![youbot](https://github.com/ais-lab/UD_wiki/blob/master/images/youbot.jpg)
+![UD](https://github.com/ais-lab/UD_wiki/blob/master/images/ud.png)
 
 # Ubiquitous Displayとは
 Ubiquitous Display(**UD**)とは、自律移動台車上にパンチルト機構を持つプロジェクタを搭載することで、どのような場所にでも情報を投影することが可能なロボットである。
