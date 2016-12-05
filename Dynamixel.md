@@ -142,7 +142,7 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
 ##利用方法
 [UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
 ```
-roslaunch ubiquitous_display start_dynamixel.launch 
+roslaunch ubiquitous_display start_pantilt_dxl.launch 
 ```
 
 ###動作確認
