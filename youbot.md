@@ -67,6 +67,23 @@ sudo ldconfig /opt/ros/indigo/lib
 これをしないと管理者の状態，つまり```sudo su -```をした状態でないと動かない．
 このコマンドを打つことで通常通りroslaunchができる．
 
+###joypadを使用する場合
+joypad(またはgamepad，ゲームのコントローラーみたいなもの)を使用して，youbotを操作したい場合は，
+```
+sudo apt-get install ros-indigo-joystick-drivers
+sudo apt-get install ros-indigo-teleop-twist-joy 
+cd ~/catkin_ws/src 
+git clone https://github.com/resibots/teleop_youbot
+```
+をして必要なものをすべてインストールする.その後
+```
+roslaunch youbot_driver_ros_interface youbot_driver.launch &
+roslaunch teleop_youbot teleop_omnigrasper.launch &
+```
+する．
+Logicool F710ならLTを押しながらスティック操作で動かせる．
+その他のものでも，どこかのボタンを押しながらスティック操作で動かせる(だろう)
+
 ###公式OSを使用する場合
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
 にUbuntuのISOが配布されている(DLに登録が必要だが適当な捨てアドでOK)．
