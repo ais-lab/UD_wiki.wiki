@@ -51,7 +51,7 @@ rospack find ubiquitous_display
 ##その他の準備
 
 ###Ubuntu in NUC
-
+(TODO:dynamixelの読み書き権限が必要)
 
 ###Ubuntu in youbot
 初期状態では，管理者の状態でないと`youbot_driver_ros_interface`を起動することができないので，以下のコマンドを実行しておく．
