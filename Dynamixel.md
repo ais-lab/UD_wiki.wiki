@@ -34,7 +34,7 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 
 である．
 
-##start_dynamixel.launch
+###start_dynamixel.launch
 後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
 ファイル名変更や起動ファイルを追加する場合は，このファイルを変更する必要がある．
 
@@ -186,23 +186,3 @@ _あとで書きます_
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
 * launchファイル内のargsのmanager,conrtollerの名称が正しいか
 * ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
-
-##環境構築
-**※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
-
-ROSパッケージをインストール
-``` 
-sudo apt-get install ros-XXXX-dynamixel-motor
-```
-XXXXはrosのバージョン．
-
-次に，
-```
-git clone https://github.com/RobotRose/dynamixel_joint_state_publisher
-```
-をしてdynamixel_joint_state_publisherをubiquitous_displayと同じディレクトリに配置する．
-```
-rospack find dynamixel_joint_state_publisher
-```
-でフルパスが表示され，Errorと出力されなければOK．
-
