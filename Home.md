@@ -48,6 +48,18 @@ rospack find ubiquitous_display
 ```
 と表示されたなら、インストールに成功しています（実際には `USER_NAME` はあなたのユーザ名になります）。
 
+##その他の準備
+
+###Ubuntu in NUC
+
+
+###Ubuntu in youbot
+初期状態では，管理者の状態でないと`youbot_driver_ros_interface`を起動することができないので，以下のコマンドを実行しておく．
+```
+sudo setcap cap_net_raw+ep /opt/ros/indigo/lib/youbot_driver_ros_interface/youbot_driver_ros_interface
+sudo ldconfig /opt/ros/indigo/lib
+```
+
 # UDを構成する部品
 * 全体システム制御用コンピュータ (Intel NUC)
 * 移動プラットフォーム (KUKA youbot)
