@@ -10,7 +10,7 @@
 * [ROSプログラミング](ROSプログラミング)
 
 ## 詳細情報
-* [開発環境の構築](開発環境の構築)
+* [システム構築の方法](システム構築の方法)
 * [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
     * [システム全体制御](システム全体制御)
     * [ROS Bridge](ROS_Bridge)
