@@ -1,7 +1,7 @@
 Topicの確認，配信方法については[ROSとROS Bridgeのチュートリアル#topicの確認方法](ROSとROS Bridgeのチュートリアル#topicの確認方法)を参考にしてください．
 
 ##UDの姿勢
-* tf
+* /tf
  * urdfで指定しているlinkの位置姿勢を取得できる．プロジェクタの姿勢が欲しい場合は，projector_linkを見る．
 
 ###Dynaxmiel
