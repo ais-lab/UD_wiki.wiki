@@ -1,9 +1,3 @@
-参考 
-* ROS 
- * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
-* Dynamixelのハードウェア情報
- * http://support.robotis.com/jp/product/dynamixel/mx_series/mx-64.htm
-
 ##Pan-Tilt機構
 プロジェクタの姿勢を変形させるための機構．横と縦の首振り(pan, tilt)が可能である．二つのDynamixelにより実現されている．
 
@@ -214,3 +208,9 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
 * launchファイル内のargsのmanager,conrtollerの名称が正しいか
 * ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
+
+##参考 
+* ROS 
+ * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
+* Dynamixelのハードウェア情報
+ * http://support.robotis.com/jp/product/dynamixel/mx_series/mx-64.htm
