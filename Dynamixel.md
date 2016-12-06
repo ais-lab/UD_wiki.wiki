@@ -1,7 +1,7 @@
 参考 
 * ROS 
  * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
-* Dynamixel 
+* Dynamixelのハードウェア情報
  * http://support.robotis.com/jp/product/dynamixel/mx_series/mx-64.htm
 
 ##Pan-Tilt機構
@@ -15,9 +15,11 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 
 具体的なDynamixelの値は
 * pan
+ * id : 1
  * 正面方向 : 3072
  * 制限 : 0 ~ 4095
 * tilt
+ * id : 2
  * 正面方向 ： 2048
  * 制限 :2389(上方向に30度) ~ 3072(下方向に90度)
 である．
@@ -36,7 +38,7 @@ tiltは正面方向を基準に上に30度，下に90度回転できる．
 
 ###start_pantilt_dxl.launch
 後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
-ファイル名変更や起動ファイルを追加する場合は，このファイルを変更する必要がある．
+**ファイル名変更や起動ファイルを追加する場合**は，このファイルを変更する必要がある．
 
 ###pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
@@ -70,6 +72,9 @@ tilt_controller:
         max: 2048
 ```
 のようにする必要がある．ここでのコントローラー名(`pan_controller, tilt_controller`)は，後にlaunchファイルで使用する．
+
+また,`joint_name`はURDFファイル内のjoint名と一致している必要がある.
+具体的に依存関係がファイルは，[[座標管理]]の`pantilt.urdf.xacro`である．
 
 ###pantilt_dxl_manager.launch
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
