@@ -1,5 +1,3 @@
-http://wiki.ros.org/rosbridge_suite
-
 端的にいえば、WindowsからのROSトピック出版・購読を可能にするためのもの。
 
 ROSは基本的には閉じたネットワークであり、トピックを読み書きすることは、ROSのインストールされたマシンからのみ可能である。（TODO: 続きを書け）
@@ -34,11 +32,8 @@ _あとで書きます_
  * ポート番号(デフォルトは9090)の確認
  * ネットワークが死んでいないか
 
-##環境構築
-**※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
+##使用しているROSパッケージ
+* rosbridge-suite
 
-ROSパッケージをインストール
-``` 
-sudo apt-get install ros-XXXX-rosbridge-server
-```
-XXXXはrosのバージョン．
+##参考
+* http://wiki.ros.org/rosbridge_suite
