@@ -10,3 +10,5 @@ UDには「Hokuyo UTM-30LX」を二台使用している．
 * LRFノードが立ち上がらない
  * 電源が入っているか確認する
  * 接続されているポートを確認する
+* RVizでLRFが取得した点群を表示しようとした時に`For frame [laser]: Fixed Frame [XXX] does not exist`というエラーが出る。
+ * 手動で`FixedFrame`を`laser`に変える。
