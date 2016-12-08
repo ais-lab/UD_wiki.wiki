@@ -20,3 +20,6 @@ Topicの確認，配信方法については[ROSとROS Bridgeのチュートリ�
 slam関連
 
 ##LRFの値
+
+* /scan
+ * 0.25°ごとにLRFが取得した距離の値が得られる
