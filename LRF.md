@@ -7,8 +7,10 @@ UDには「Hokuyo UTM-30LX」を二台使用している．
 ##利用方法
 
 ##トラブルシューティング
+* ```/dev/ttyACM*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
+  * 解決策 ： ```sudo chmod 6666 /dev/ttyACM*```
 * LRFノードが立ち上がらない
- * 電源が入っているか確認する
- * 接続されているポートを確認する
+ * LRFの電源が入っているか確認する
+ * 接続されている`ttyACM`の番号を確認する
 * RVizでLRFが取得した点群を表示しようとした時に`For frame [laser]: Fixed Frame [XXX] does not exist`というエラーが出る。
  * 手動で`FixedFrame`を`laser`に変える。
