@@ -11,6 +11,7 @@ UDには「Hokuyo UTM-30LX」を二台使用している．
   * 解決策 ： ```sudo chmod 6666 /dev/ttyACM*```
 * LRFノードが立ち上がらない
  * LRFの電源が入っているか確認する
- * 接続されている`ttyACM`の番号を確認する
+ * 接続されているLRFの`ttyACM`の番号を確認する。以下のの手順で確認することができる。
+ ```$(rospack find ubiquitous_display)/scripts/list_hokuyo_devs.sh```
 * RVizでLRFが取得した点群を表示しようとした時に`For frame [laser]: Fixed Frame [XXX] does not exist`というエラーが出る。
  * 手動で`FixedFrame`を`laser`に変える。
