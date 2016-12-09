@@ -1,7 +1,19 @@
 ##設定方法
 
 ##利用方法
+* ROSを介さずKinectが取得したRGB画像，Depth画像，IR画像，RGB+D画像を表示する．
 
+  `~/catkin_ws/src/libfreenect2/build/bin`で`./Protonect`を実行する．
+
+* ROSを介してKinectが取得したRGB画像やDepth画像をRVizで表示する．
+
+  `roslaunch kinect2_bridge kinect2_bridge.launch`を実行し，Kinectを起動する．
+
+  `rosrun rviz rviz`でRVizを起動する．
+
+   RViz内の`Add`でCreate visualizationを開き`By Topic`から表示したい項目を選択する．
+
+　 ※hd,qhdの`/points`を選択し表示すると，PCにかなりの負荷がかかることに注意する．
 
 ##トラブルシューティング
 * Kinectで取得した画像や3次元点群をRVizで表示した時にPCが熱くなる
