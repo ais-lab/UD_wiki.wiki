@@ -17,6 +17,7 @@
     * [座標管理](座標管理)
     * [Dynamixel (パンチルト機構)](Dynamixel)
     * [プロジェクタ](プロジェクタ)
+    * [Kinect](Kinect)
     * [LRF](LRF)
     * [SLAM](SLAM)
 * [Ubuntu in youbot](Ubuntu_in_youbot)
