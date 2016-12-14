@@ -1,6 +1,9 @@
 ##設定方法
 
 ##利用方法
+
+※以下の話はlibfreenect2が~/catkin_ws/src/に入っていることを前提に話を進める．
+
 * ROSを介さずKinectが取得したRGB画像，Depth画像，IR画像，RGB+D画像を表示する．
 
   `~/catkin_ws/src/libfreenect2/build/bin`で`./Protonect`を実行する．
@@ -20,7 +23,6 @@
  * RVizを停止する
 
 ##環境構築
-**※この設定は事前にされています．OSがクラッシュし，環境の構築が必要になった場合に参考にしてください**
 
 1. iai_kinect2リポジトリをクローンする
 
