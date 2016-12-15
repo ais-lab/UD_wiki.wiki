@@ -12,7 +12,7 @@ UDには「Hokuyo UTM-30LX」を二台使用している．
 ###動作確認
 1台のLRFを用いて，LRFが取得した点群を表示するデモは以下のコマンドを実行することで確認できる．
 
-```roslaunch ubiquitous_display hokuyo_demo.launch```
+```roslaunch ubiquitous_display demo_hokuyo.launch```
 
 ##トラブルシューティング
 * ```/dev/ttyACM*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
