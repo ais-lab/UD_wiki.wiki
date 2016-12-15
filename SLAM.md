@@ -15,7 +15,6 @@
  * 以下のコマンドを実行する．
 ```
 roslaunch kinect2_bridge kinect2_bridge.launch publish_tf:=true
-roslaunch rtabmap_ros rgbd_mapping.launch rtabmap_args:="--delete_db_on_start"
 roslaunch rtabmap_ros rgbd_mapping_kinect2.launch resolution:=qhd
 ```
 
