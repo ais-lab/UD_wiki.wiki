@@ -5,6 +5,7 @@
 ※以下の話はホームディレクトリにrtabmapをインストールしていることを前提に話を進めます．
 
 * ROSを介さずにKinect_v1を使って3次元再構成する方法
+
 （参考ページ：https://github.com/introlab/rtabmap/wiki/Kinect-mapping ）
  * Kinect_v1をPCに接続する． 
  * ホームディレクトリで`rtabmap`を実行する．
@@ -12,6 +13,7 @@
  * スタートボタンをクリックし3次元再構成を開始する．
 
 * ROSを介してKinect_v2を使って3次元再構成する方法
+
 （参考ページ：http://wiki.ros.org/rtabmap_ros/Tutorials/HandHeldMapping ）
  * Kinect_v2をPCに接続する． 
  * 以下のコマンドを実行する．
