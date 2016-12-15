@@ -23,4 +23,10 @@ roslaunch rtabmap_ros rgbd_mapping_kinect2.launch resolution:=qhd
 ##トラブルシューティング
 
 ##環境構築
+* 以下のページのチュートリアルに従ってインストールする．
+
+ https://github.com/introlab/rtabmap_ros
+
+※一つ一つ丁寧に読んで，間違えないようにインストールしてください．
+
 
