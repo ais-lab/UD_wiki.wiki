@@ -29,6 +29,7 @@ roslaunch rtabmap_ros rgbd_mapping_kinect2.launch resolution:=qhd
 
  https://github.com/introlab/rtabmap_ros
 
-※一つ一つ丁寧に読んで，間違えないようにインストールしてください．参考ページではROS `kinetic_kame`を使うことを前提にインストール方法が説明されているので，`kinetic`となっている箇所をすべて自分の使っているバージョンに置き換えなければいけません．
+※一つ一つ丁寧に読んで，間違えないようにインストールしてください．
+参考ページではROS `kinetic_kame`を使うことを前提にインストール方法が説明されているので，`kinetic`となっている箇所をすべて自分の使っているバージョンに置き換えなければいけません．
 
 
