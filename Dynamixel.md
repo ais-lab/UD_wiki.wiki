@@ -66,6 +66,8 @@ tilt_controller:
         max: 2048
 ```
 のようにする必要がある．ここでのコントローラー名(`pan_controller, tilt_controller`)は，後にlaunchファイルで使用する．
+ただし，ここで設定した範囲角度自体にはあまり意味はなく．実際にDynaxmiel Wizardで設定したDynamixel内部の制限値が使用される．
+なので，ここで設定したからといって**安心はできない．**
 
 また,`joint_name`はURDFファイル内のjoint名と一致している必要がある.
 具体的に依存関係がファイルは，[[座標管理]]の`pantilt.urdf.xacro`である．
