@@ -1,6 +1,6 @@
 ##入っている(べき)ソフトウェア
 * ROS
- * ros-youbot-driver
+ * ros-indigo-youbot-driver
  * ros-indigo-joystick-drivers ※
  * ros-indigo-teleop-twist-joy ※
 * ROS - git clone経由
