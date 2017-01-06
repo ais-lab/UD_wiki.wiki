@@ -23,8 +23,7 @@
 * [Ubuntu in youbot](Ubuntu_in_youbot)
     * [youbot](youbot)
 * ハードウェア
-    * [電源関連](電源関連)
-    * [設計関連](設計関連)
+    * [パーツリスト](パーツリスト)
 
 ## 重要なROSパッケージとその役割
 * URDF: ロボットの構成を記述する
