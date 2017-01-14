@@ -14,7 +14,15 @@ Topicの確認，配信方法については[ROSとROS Bridgeのチュートリ�
  * Dynamixelの(TODO:)が得られる
 * /pan_controller/command
 * /tilt_controller/command
- * コマンド受付用．このTopicに(TODO:)をpublishする
+ * このTopicにpublishすると，指定した位置に回転する．
+
+##移動プラットフォーム
+* /cmd_vel
+ * このTopicにpublishすると，指定した速度で回転，移動する．メッセージの型は，
+```
+linear : x,y,z
+angular : x,y,z
+```
 
 ##UDの自己位置
 slam関連
