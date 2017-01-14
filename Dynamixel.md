@@ -212,6 +212,9 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 * launchファイル内のargsのmanager,conrtollerの名称が正しいか
 * ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
 
+##使用しているパッケージ
+
+
 ##参考 
 * ROS 
  * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
