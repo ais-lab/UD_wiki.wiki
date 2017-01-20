@@ -60,6 +60,9 @@ Logicool F710なら「LT」を押しながらスティック操作で動かせ�
 * ノード```youbot_driver_ros_interface```が起動していない
 * ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
  * ```sudo su -```した状態でroslaunchしてください．もし解決したなら，環境設定のコマンドを参考にして設定しなおしてください
+* エラー`Current exceeds I2t`
+ * モータに流れる電流の二乗時間積制限を超え，故障防止のため停止する．
+ * PCとモーターの再起動をする
 
 ###(参考)公式OS
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
