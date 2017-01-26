@@ -211,9 +211,16 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 * DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
 * launchファイル内のargsのmanager,conrtollerの名称が正しいか
 * ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
+* dynamixel_joint_state_publisher not found
+ * `~/catkin_ws/src`に`dynamixel_joint_state_publisher`がないのが原因
+ * [システム構築の方法](ここ)みてインストールしてないのが原因
+ * `git clone https://github.com/RobotRose/dynamixel_joint_state_publisher` しましょう
+
 
 ##使用しているパッケージ
-
+(todo 追加する)
+* dynamixel_joint_state_publisher
+ * https://github.com/RobotRose/dynamixel_joint_state_publisher
 
 ##参考 
 * ROS 
