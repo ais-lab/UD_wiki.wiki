@@ -100,12 +100,11 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 
 ##入っているべきソフトウェア
 * apt-get
- * 
+ * dynamixel_motor
 * git clone
  * dynamixel_joint_state_publisher (https://github.com/RobotRose/dynamixel_joint_state_publisher)
 
-##設定
-## 設定方法
+## 設定
 **下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
 設定ファイルは
