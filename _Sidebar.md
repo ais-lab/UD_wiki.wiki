@@ -20,8 +20,7 @@
     * [Kinect](Kinect)
     * [LRF](LRF)
     * [SLAM](SLAM)
-* [Ubuntu in youbot](Ubuntu_in_youbot)
-    * [youbot](youbot)
+* [youbot](youbot)
 * [パーツリスト](パーツリスト)
 
 ## 重要なROSパッケージとその役割
