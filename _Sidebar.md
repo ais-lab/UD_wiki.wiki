@@ -11,8 +11,8 @@
 
 ## 詳細情報
 * [UDを開発する](UDを開発する)
+* [システム全体](システム全体)
 * [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
-    * [システム全体制御](システム全体制御)
     * [ROS Bridge](ROS_Bridge)
     * [座標管理](座標管理)
     * [Dynamixel (パンチルト機構)](Dynamixel)
