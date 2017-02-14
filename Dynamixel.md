@@ -20,6 +20,91 @@ Tiltは上向きに約15度、下向きに約45度可動できる。
 
 となっている．
 
+##準備
+[UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
+```
+roslaunch ubiquitous_display start_pantilt_dxl.launch 
+```
+
+##動作確認
+以下のコマンドを実行する．
+```
+rostopic echo /motor_states/pan_tilt_port
+```
+以下のようにidやpositionが出力されれば接続は正常にされている．```pan_tilt_port```はlaunchファイルの設定によって変わるので注意
+```
+---
+motor_states: 
+  - 
+    timestamp: 1480925479.47
+    id: 3
+    goal: 1501
+    position: 1058
+    error: -443
+    speed: 0
+    load: 0.0
+    voltage: 11.7
+    temperature: 39
+    moving: False
+  - 
+    timestamp: 1480925479.47
+    id: 5
+    goal: 731
+    position: 733
+    error: 2
+    speed: 0
+    load: 0.0
+    voltage: 11.8
+    temperature: 40
+    moving: False
+---
+```
+
+###データ受信
+動作確認のように，`motor_states/pan_tilt_port`をsubscribeすれば一応データは取得できる．
+しかし，このままではパースの必要や座標変換などに支障がある
+
+そこで，```pan_controller/state```をsubscribeする．
+例えば，
+```
+rostopic echo /pan_controller/state
+```
+でid＝4のDynamixelのデータの内容を確認できる．
+
+###命令送信
+topic`pan_controller/command`または`tilt_controller/command`に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
+以下のコマンドを実行することで動作確認ができる．
+```
+rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
+```
+id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
+
+###座標変換
+プロジェクタの位置姿勢を取り出したい場合は，[座標管理](座標管理)で説明しています．
+
+##トラブルシューティング
+* ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
+  * 解決策 ： ```sudo chmod 6666 /dev/ttyUSB*```
+* USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
+* Dynamixelに電源供給されているか
+* DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
+* launchファイル内のargsのmanager,conrtollerの名称が正しいか
+* ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
+* dynamixel_joint_state_publisher not found
+ * `~/catkin_ws/src`に`dynamixel_joint_state_publisher`がないのが原因
+ * [システム構築の方法](ここ)みてインストールしてないのが原因
+ * `git clone https://github.com/RobotRose/dynamixel_joint_state_publisher` しましょう
+
+-----
+#環境構築法
+
+##入っているべきソフトウェア
+* apt-get
+ * 
+* git clone
+ * dynamixel_joint_state_publisher (https://github.com/RobotRose/dynamixel_joint_state_publisher)
+
+##設定
 ## 設定方法
 **下記に記載されているソースはあくまでサンプルです．最新版をリポジトリ内で参考にすること**
 
@@ -140,90 +225,3 @@ tfに対応しているmessageは```sensor_msgs/JointState```である．
    </node>
 </launch>
 ```
-
-##利用方法
-[UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
-```
-roslaunch ubiquitous_display start_pantilt_dxl.launch 
-```
-
-###動作確認
-以下のコマンドを実行する．
-```
-rostopic echo /motor_states/pan_tilt_port
-```
-以下のようにidやpositionが出力されれば接続は正常にされている．```pan_tilt_port```はlaunchファイルの設定によって変わるので注意
-```
----
-motor_states: 
-  - 
-    timestamp: 1480925479.47
-    id: 3
-    goal: 1501
-    position: 1058
-    error: -443
-    speed: 0
-    load: 0.0
-    voltage: 11.7
-    temperature: 39
-    moving: False
-  - 
-    timestamp: 1480925479.47
-    id: 5
-    goal: 731
-    position: 733
-    error: 2
-    speed: 0
-    load: 0.0
-    voltage: 11.8
-    temperature: 40
-    moving: False
----
-```
-
-###データ受信
-動作確認のように，`motor_states/pan_tilt_port`をsubscribeすれば一応データは取得できる．
-しかし，このままではパースの必要や座標変換などに支障があるため，別の方法を記載する．
-
-別の方法は，```pan_controller/state```をsubscribeする．
-例えば，
-```
-rostopic echo /pan_controller/state
-```
-でid＝4のDynamixelのデータの内容を確認できる．
-
-###命令送信
-topic`pan_controller/command`または`tilt_controller/command`に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
-以下のコマンドを実行することで動作確認ができる．
-```
-rostopic pub -1 /tilt_controller/command std_msgs/Float64 -- 1.5
-```
-id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラジアン分だけ動く．なお，-1は一回のみ送信するオプションである．
-
-###座標変換
-[座標管理](座標管理)で説明しています．
-
-##トラブルシューティング
-* ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
-  * 解決策 ： ```sudo chmod 6666 /dev/ttyUSB*```
-* USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
-* Dynamixelに電源供給されているか
-* DynamixelのID，Baud Rateは正しいか(Dynamixel Wizardというソフトで調べられます)
-* launchファイル内のargsのmanager,conrtollerの名称が正しいか
-* ノードが本当に立ち上がっているかを```rostopic list```で確認してみる
-* dynamixel_joint_state_publisher not found
- * `~/catkin_ws/src`に`dynamixel_joint_state_publisher`がないのが原因
- * [システム構築の方法](ここ)みてインストールしてないのが原因
- * `git clone https://github.com/RobotRose/dynamixel_joint_state_publisher` しましょう
-
-
-##使用しているパッケージ
-(todo 追加する)
-* dynamixel_joint_state_publisher
- * https://github.com/RobotRose/dynamixel_joint_state_publisher
-
-##参考 
-* ROS 
- * http://wiki.ros.org/dynamixel_controllers/Tutorials/ConnectingToDynamixelBus
-* Dynamixelのハードウェア情報
- * http://support.robotis.com/jp/product/dynamixel/mx_series/mx-64.htm
