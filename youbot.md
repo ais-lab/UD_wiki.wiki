@@ -5,7 +5,54 @@ KUKA社の全方向移動ロボット．公式Wikiに大抵のことは載って
 内部にPCを搭載している．横の蓋を開けると映像出力が出てきたり，USBポートが隠れていたりする．
 ただし，性能があまり良くないので，移動に特化させるべき．例えばSLAMは別のPCで行ったほうがよい．
 
-研究室独自仕様として，**非常停止ボタン**が搭載されている．
+研究室独自仕様として，**非常停止ボタン**が搭載されている．押されている状態だともちろん動かないので注意すること．
+
+##準備
+```
+roslaunch youbot_driver_ros_interface youbot_driver.launch
+```
+を実行してノードを起動する．この際youbotの車輪が若干動くので，起動したかどうか視認できる．
+```
+[FATAL] [1480756679.768424163]: Not enough ethercat slaves were found to create a YouBotManipulator!
+[ERROR] [1480756679.768743807]: Arm "youbot-manipulator" could not be initialized.
+```
+というエラーが出るが，マニピュレータ(ロボットアーム)は搭載していないので問題なし(ロボットアームが別売りされている)
+
+##動作確認
+```
+rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
+```
+をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
+
+joypad(またはgamepad，ゲームのコントローラーみたいなもの)を使用して，youbotを操作したい場合は，以下のコマンドを実行する．
+```
+roslaunch teleop_youbot teleop_omnigrasper.launch
+```
+Logicool F710なら「LT」を押しながらスティック操作で動かせる．
+なお他のjoypadの場合だと押すボタンが違う可能性があるため注意．
+
+##トラブルシューティング
+* 非常停止ボタンが押されている
+* ```motor on```していない
+ * [UDを起動する](UDを起動する)を参照して起動する
+* ノード```youbot_driver_ros_interface```が起動していない
+* ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
+ * ```sudo su -```した状態でroslaunchしてください．もし解決したなら，環境設定のコマンドを参考にして設定しなおしてください
+* エラー`Current exceeds I2t`
+ * モータに流れる電流の二乗時間積制限を超え，故障防止のため停止する．
+ * PCとモーターの再起動をする
+
+-----
+# 環境構築法
+##入っているべきソフトウェア
+* apt-get
+ * ros-indigo-youbot-driver
+ * ros-indigo-joystick-drivers ※
+ * ros-indigo-teleop-twist-joy ※
+* git clone
+ *  teleop_youbot (https://github.com/resibots/teleop_youbot) ※
+
+※joypad(gamepad)操作用．
 
 ##設定
 * /opt/ros_indigo/share/youbot_driver/config/
@@ -28,43 +75,7 @@ ManipulatorJointControllerNameAlternative = TMCM-1610
 ```
 初期状態の際に，```EthernetDevice```をeth0からeth1に変更する必要があるかもしれない．
 
-##使用方法
-```
-roslaunch youbot_driver_ros_interface youbot_driver.launch
-```
-をして，ノードを起動する．この際youbotの車輪が若干動くので，起動したかどうか視認できる．
-```
-[FATAL] [1480756679.768424163]: Not enough ethercat slaves were found to create a YouBotManipulator!
-[ERROR] [1480756679.768743807]: Arm "youbot-manipulator" could not be initialized.
-```
-というエラーが出るが，マニピュレータ(ロボットアーム)は搭載していないので問題なし(ロボットアームが別売りされている)
-
-###動作確認
-```
-rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
-```
-をする．起動に成功すれば，キーボード操作でyoubotを操作できる．
-
-###joypadを使用した操作
-joypad(またはgamepad，ゲームのコントローラーみたいなもの)を使用して，youbotを操作したい場合は，以下のコマンドを実行する．
-```
-roslaunch teleop_youbot teleop_omnigrasper.launch
-```
-Logicool F710なら「LT」を押しながらスティック操作で動かせる．
-なお他のjoypadの場合だと押すボタンが違う可能性があるため注意．
-
-##トラブルシューティング
-* 非常停止ボタンが押されている
-* ```motor on```していない
- * [UDを起動する](UDを起動する)を参照して起動する
-* ノード```youbot_driver_ros_interface```が起動していない
-* ノード```youbot_driver_ros_interface```を起動したが，管理者権限でないため，起動時にコケている
- * ```sudo su -```した状態でroslaunchしてください．もし解決したなら，環境設定のコマンドを参考にして設定しなおしてください
-* エラー`Current exceeds I2t`
- * モータに流れる電流の二乗時間積制限を超え，故障防止のため停止する．
- * PCとモーターの再起動をする
-
-###(参考)公式OS
+##(参考)公式OS
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
 にUbuntuのISOが配布されている(DLに登録が必要だが適当な捨てアドでOK)．
 特徴としては，最初からROSとyoubot用のROSパッケージが入っていることである．
