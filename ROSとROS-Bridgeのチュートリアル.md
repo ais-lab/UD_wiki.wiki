@@ -42,7 +42,8 @@ TCP，UDP，websocketが対応しています．
 ###ROS側に命令を送信する
 例えば，送るデータはこのようなものになります．
 ```
-{ "op": "publish",
+{
+  "op": "publish",
   "topic": "/cmd_vel",
   "type": "geometry_msgs/Twist"
 }
@@ -52,7 +53,8 @@ topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)し�
 
 ###ROS側からデータを受信する
 ```
-{ "op": "subscribe",
+{ 
+  "op": "subscribe",
   "topic": "/cmd_vel",
   "type": "geometry_msgs/Twist"
 }
