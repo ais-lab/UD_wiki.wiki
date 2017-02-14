@@ -30,7 +30,7 @@ roslaunch ubiquitous_display demo_hokuyo.launch
 ----
 #環境構築法
 ##インストールするパッケージ
-*apt-get
+* apt-get
  * hokuyo_node
 
 ##設定
