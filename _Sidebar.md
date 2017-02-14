@@ -3,24 +3,23 @@
 * [開発用リポジトリ](https://github.com/ais-lab/ubiquitous_display)
 * [画像のアップロードと表示方法](画像のアップロードと表示方法)
 
-##UDを使用する
+## 準備
 * [システム構築の方法](システム構築の方法)
 * [UDを起動する](UDを起動する)
 * [ROSとROS Bridgeのチュートリアル](ROSとROS Bridgeのチュートリアル)
 * [主要Topic](主要Topic)
 
-## 詳細情報
+## UDを利用する
 * [UDを開発する](UDを開発する)
 * [システム全体](システム全体)
-* [Ubuntu in Intel NUC](Ubuntu_in_Intel_NUC)
-    * [ROS Bridge](ROS_Bridge)
-    * [座標管理](座標管理)
-    * [Dynamixel (パンチルト機構)](Dynamixel)
-    * [プロジェクタ](プロジェクタ)
-    * [Kinect](Kinect)
-    * [LRF](LRF)
-    * [SLAM](SLAM)
-* [youbot](youbot)
+ * [ROS Bridge](ROS_Bridge)
+ * [座標管理](座標管理)
+ * [Dynamixel (パンチルト機構)](Dynamixel)
+ * [プロジェクタ](プロジェクタ)
+ * [Kinect](Kinect)
+ * [LRF](LRF)
+ * [SLAM](SLAM)
+ * [youbot](youbot)
 * [パーツリスト](パーツリスト)
 
 ## 重要なROSパッケージとその役割
