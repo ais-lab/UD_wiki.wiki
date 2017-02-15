@@ -40,7 +40,7 @@ TCP，UDP，websocketが対応しています．
 具体的な使い方は [rosbridgeを介してyoubotをキーボードから操作するためのPythonサンプル](https://github.com/gologius/YoubotControl/blob/master/Python/YoubotController.py) を参考にしてください．
 
 ###ROS側に命令を送信する
-例えば，送るデータはこのようなものになります．
+例えば，送る文字列はこのようなものになります．
 ```
 {
   "op": "publish",
