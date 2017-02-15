@@ -52,11 +52,4 @@ topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)し�
 内容は前述したコマンドなどを参考に自分で調べてください．主要なTopicは右のリンクに書いてあります．
 
 ###ROS側からデータを受信する
-```
-{ 
-  "op": "subscribe",
-  "topic": "/cmd_vel",
-  "type": "geometry_msgs/Twist"
-}
-```
-_あとで書きます_
+(todo)
