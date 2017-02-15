@@ -1,25 +1,14 @@
-端的にいえば、WindowsからのROSトピック出版・購読を可能にするためのもの。
+概要は[[ROSとROS Bridgeのチュートリアル]]を参考にしてください．
 
-ROSは基本的には閉じたネットワークであり、トピックを読み書きすることは、ROSのインストールされたマシンからのみ可能である。（TODO: 続きを書け）
+UDでは特にWindowsからUDを制御するために利用される．
 
-ちなみにhydroでは動かなかった．
-
-## 設定方法
-設定ファイルは
-* ```ccc/rosbridge_tcp.launch```
-
-である．**特別な通信設定をする場合以外に触る必要はない．**
-ファイル内ではポート番号やタイムアウトの時間などが設定できる．
-デフォルトのポート番号は**9090**であり，UDもそのポート番号を使用している．
-
-##利用方法
+##準備
 以下のコマンドを実行してノードを起動する
 ```
 roslaunch rosbridge_server rosbridge_tcp.launch　&
 ```
-その後の方法は[[ROSとROS Bridgeのチュートリアル]]を参考にしてください
 
-###動作確認
+##動作確認
 以下のコマンドを実行
 ```
 rosrun turtlesim turtlesim_node
@@ -32,8 +21,20 @@ _あとで書きます_
  * ポート番号(デフォルトは9090)の確認
  * ネットワークが死んでいないか
 
-##使用しているROSパッケージ
-* rosbridge-suite
+----
+# 環境構築法
+##インストールするソフトウェア
+* apt-get
+ * rosbridge-suite
 
-##参考
-* http://wiki.ros.org/rosbridge_suite
+ちなみにhydroでは動かなかった．
+
+##設定
+設定ファイルは
+```
+/opt/ros/indigo/share/rosbridge_server/launch/rosbridge_tcp.launch
+/opt/ros/indigo/share/rosbridge_server/launch/rosbridge_udp.launch #未使用
+```
+である．**基本的に触る必要はない．**
+ファイル内ではポート番号やタイムアウトの時間などが設定できる．
+デフォルトのポート番号は**9090であり，UDもそのポート番号を使用している．**
