@@ -44,7 +44,7 @@ Logicool F710なら「LT」を押しながらスティック操作で動かせ�
 
 -----
 # 環境構築法
-##入っているべきソフトウェア
+##インストールするソフトウェア
 * apt-get
  * ros-indigo-youbot-driver
  * ros-indigo-joystick-drivers ※
