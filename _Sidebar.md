@@ -15,11 +15,11 @@
 * [座標管理](座標管理)
 * [Dynamixel (パンチルト機構)](Dynamixel)
 * [Kinect](Kinect)
+ * [SLAM](SLAM)
 * [LRF](LRF)
-* [SLAM](SLAM)
-* [目的地への移動](目的地への移動)
 * [プロジェクタ](プロジェクタ)
 * [youbot](youbot)
+ * [目的地への移動](目的地への移動)
 
 ## UDを開発する
 * [開発方法](開発方法)
