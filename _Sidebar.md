@@ -17,6 +17,7 @@
 * [Kinect](Kinect)
 * [LRF](LRF)
 * [SLAM](SLAM)
+* [自律移動](自立移動)
 * [プロジェクタ](プロジェクタ)
 * [youbot](youbot)
 
