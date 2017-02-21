@@ -129,6 +129,8 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 
 である．
 
+また，Dynamixelのハードウェア的設定(ID，可動制限など)はDynamixel Wizardを用いてWindowsで事前に設定する．
+
 ###start_pantilt_dxl.launch
 後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
 **ファイル名変更や起動ファイルを追加する場合**は，このファイルを変更する必要がある．
