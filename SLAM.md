@@ -8,7 +8,7 @@
 
 （参考ページ：https://github.com/introlab/rtabmap/wiki/Kinect-mapping ）
  * Kinect_v1をPCに接続する． 
- * ホームディレクトリで`rtabmap`を実行する．
+ * rtabmapの実行ファイルが存在するディレクトリで`rtabmap`を実行する．
  * 開かれたウィンドウの左上のカメラのアイコンから使うカメラの種類を選択する（今回はKinect_v1を選択する．）．
  * スタートボタンをクリックし3次元再構成を開始する．
 
