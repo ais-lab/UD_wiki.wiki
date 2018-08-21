@@ -1,4 +1,4 @@
-##Pan-Tilt機構
+## Pan-Tilt機構
 プロジェクタの姿勢を変形させるための機構．横と縦の首振り(pan, tilt)が可能である．二つのDynamixelにより実現されている．
 Dynamixelは内部にEEEROMを持っており，設定が保存されている．
 この設定により、ハードウェア的に回転制限がかかっている。
@@ -20,13 +20,13 @@ Tiltは上向きに約15度、下向きに約45度可動できる。
 
 となっている．
 
-##準備
+## 準備
 [UDを起動する](UDを起動する)で電源を供給している状態で，以下のコマンドを実行し、ノードを起動する．
 ```
 roslaunch ubiquitous_display start_pantilt_dxl.launch 
 ```
 
-##動作確認
+## 動作確認
 以下のコマンドを実行する．
 ```
 rostopic echo /motor_states/pan_tilt_port
@@ -60,7 +60,7 @@ motor_states:
 ---
 ```
 
-###データ受信
+### データ受信
 動作確認のように，`motor_states/pan_tilt_port`をsubscribeすれば一応データは取得できる．
 しかし，このままではパースの必要や座標変換などに支障がある
 
@@ -71,7 +71,7 @@ rostopic echo /pan_controller/state
 ```
 でid＝4のDynamixelのデータの内容を確認できる．
 
-###命令送信
+### 命令送信
 topic`pan_controller/command`または`tilt_controller/command`に対してmessage```std_msgs/Float64```を送ると動作する．ただし単位は**ラジアン**なので注意．
 以下のコマンドを実行することで動作確認ができる．
 ```
@@ -92,10 +92,10 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 
 です．制限範囲を超えた値を代入しても，Dynamixel側で勝手に回転制限をかけてくれています．
 
-###座標変換
+### 座標変換
 プロジェクタの位置姿勢を取り出したい場合は，[座標管理](座標管理)で説明しています．
 
-##トラブルシューティング
+## トラブルシューティング
 * ```/dev/ttyUSB*```に権限がないとpermission denyで弾かれるので注意 (*は番号)
   * 解決策 ： ```sudo chmod 6666 /dev/ttyUSB*```
 * USB2Dynamixel(透明コネクタ)の設定スイッチ(TTL,RS486,RS232)が正しい位置にあるか
