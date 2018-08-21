@@ -3,11 +3,11 @@ UDのシステムを構築しているROSとROS Bridgeについて簡単に説�
 
 UDの機能を利用する方法としては，ROSと直接連携する方法(つまり[ROSプログラミング](ROSプログラミング))と，ROS Bridgeを用いて間接的に制御する方法があります．
 
-##ROSの通信
+## ROSの通信
 * NodeはTopic(データパス)に対してMessageをPublish(配信)，Subscribe((購読)している
 * 配信者と購読者が通信するためには，配信者と購読者は同じ型のメッセージを送受信する必要があります
 
-###Topicの確認方法
+### Topicの確認方法
 ```
 rostopic bw     トピックで使用されている帯域を表示する
 rostopic echo   スクリーンにメッセージを出力する
@@ -28,7 +28,7 @@ rostopic type トピック名
 
 これらのコマンドによりROS上ではもちろん，**次に紹介するROS Bridgeで送るデータの内容を調べることができる．**
 
-##ROS Bridgeによる通信
+## ROS Bridgeによる通信
 ROS BridgeはROSパッケージであり，JSON形式のデータをやりとりすることで，ROSと通信ができます．
 ROS側でサーバを立てて，そこに接続する形となります．
 TCP，UDP，websocketが対応しています．
@@ -39,7 +39,7 @@ TCP，UDP，websocketが対応しています．
 例えば，スマートフォンからでもUDが制御可能となります．
 具体的な使い方は [rosbridgeを介してyoubotをキーボードから操作するためのPythonサンプル](https://github.com/gologius/YoubotControl/blob/master/Python/YoubotController.py) を参考にしてください．
 
-###ROS側に命令を送信する
+### ROS側に命令を送信する
 例えば，送る文字列はこのようなものになります．
 ```
 {
@@ -51,5 +51,5 @@ TCP，UDP，websocketが対応しています．
 topic `/cmd_vel`に対してmessage `geometry_msgs/Twist` をpublish(配信)しています
 内容は前述したコマンドなどを参考に自分で調べてください．主要なTopicは右のリンクに書いてあります．
 
-###ROS側からデータを受信する
+### ROS側からデータを受信する
 (todo)
