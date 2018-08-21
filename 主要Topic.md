@@ -4,7 +4,7 @@ Topicの確認，配信方法については[ROSとROS Bridgeのチュートリ�
 * /tf
  * urdfで指定しているlinkの位置姿勢を取得できる．プロジェクタの姿勢が欲しい場合は，projector_linkを見る．
 
-##Dynaxmiel
+## Dynaxmiel
 値を取得して姿勢計算する処理はtfがしているので，Dynamixelを目標位置に移動させることが主な使い道となる．
 
 * /motor_states/pan_tilt_port
@@ -16,7 +16,7 @@ Topicの確認，配信方法については[ROSとROS Bridgeのチュートリ�
 * /tilt_controller/command
  * このTopicにpublishすると，指定した位置に回転する．
 
-##移動プラットフォーム
+## 移動プラットフォーム
 * /cmd_vel
  * このTopicにpublishすると，指定した速度で回転，移動する．メッセージの型は，
 ```
