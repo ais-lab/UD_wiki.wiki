@@ -109,9 +109,9 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
  * `git clone https://github.com/RobotRose/dynamixel_joint_state_publisher` しましょう
 
 -----
-#環境構築法
+# 環境構築法
 
-##インストールするソフトウェア
+## インストールするソフトウェア
 * apt-get
  * dynamixel_motor
 * git clone
@@ -131,11 +131,11 @@ id=3のDynaxmielがファイルで指定したデフォルト位置から1.5ラ�
 
 また，Dynamixelのハードウェア的設定(ID，可動制限など)はDynamixel Wizardを用いてWindowsで事前に設定する．
 
-###start_pantilt_dxl.launch
+### start_pantilt_dxl.launch
 後で説明するlaunchファイルをまとめて起動するためのlaunchファイル．
 **ファイル名変更や起動ファイルを追加する場合**は，このファイルを変更する必要がある．
 
-###pantilt.yaml
+### pantilt.yaml
 使用するDynamixelのidや関節の制御範囲を指定するファイル．
 一つのDynamixelにつき，一つのコントローラを用意する必要がある．
 例えば二つのDynamixelを制御したければ，
@@ -172,7 +172,7 @@ tilt_controller:
 また,`joint_name`はURDFファイル内のjoint名と一致している必要がある.
 具体的に依存関係がファイルは，[[座標管理]]の`pantilt.urdf.xacro`である．
 
-###pantilt_dxl_manager.launch
+### pantilt_dxl_manager.launch
 USBとDynamixelとの通信をするノードを起動するlaunchファイル．例としては，
 ```
 <launch>
@@ -197,7 +197,7 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 * baud_rate : 使用するDynamixelと同じ値にする
 * port_name : `ls /dev/ttyUSB*`でUSB2Dynamixelが挿してある場所を特定し，その場所を記述する．
 
-###pantilt_dxl_controller.launch
+### pantilt_dxl_controller.launch
 上記で起動したノードを用いて，Dynamixelの制御用ノードを起動するlaunchファイル．使用するDynamixelの数だけノードを起動する必要がある．例としては，
 ```
 <launch>
@@ -221,7 +221,7 @@ USBとDynamixelとの通信をするノードを起動するlaunchファイル�
 * args内```--port pantilt_port``` : ud_dxl_manager.launchで指定した名前と同じにする
 * args内```pan_contorller or tilt_controller```(最後のパラメータ) : pantilt.yaml内のcontroller名と同じ
 
-###pantilt_dxl_joint_state_publisher.launch
+### pantilt_dxl_joint_state_publisher.launch
 tf(座標管理)を利用するために必要なノードを起動するためのlaunchファイルである．
 
 上記で使用している```dynamixel_motor```のノードは```dynamixel_msgs/JointState```型のmessageをpublishしているが，
