@@ -12,7 +12,7 @@
 * [ROS主要Topic](ROS主要Topic)
 
 ## UDを利用する
-* [全体説明](全体説明)
+* [パッケージのインストール](パッケージのインストール)
 * [ROS Bridge](ROS_Bridge)
 * [座標管理](座標管理)
 * [Dynamixel (パンチルト機構)](Dynamixel)
