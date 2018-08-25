@@ -1,4 +1,4 @@
-##概要
+## 概要
 KUKA社の全方向移動ロボット．公式Wikiに大抵のことは載っている．公式PDFマニュアルもあるが，古い情報が載っている(特にROS関連)ので注意すること．
 * http://www.youbot-store.com/wiki/index.php/Main_Page
 
@@ -7,7 +7,7 @@ KUKA社の全方向移動ロボット．公式Wikiに大抵のことは載って
 
 研究室独自仕様として，**非常停止ボタン**が搭載されている．押されている状態だともちろん動かないので注意すること．
 
-##準備
+## 準備
 ```
 roslaunch youbot_driver_ros_interface youbot_driver.launch
 ```
@@ -18,7 +18,7 @@ roslaunch youbot_driver_ros_interface youbot_driver.launch
 ```
 というエラーが出るが，マニピュレータ(ロボットアーム)は搭載していないので問題なし(ロボットアームが別売りされている)
 
-##動作確認
+## 動作確認
 ```
 rosrun youbot_driver_ros_interface youbot_keyboard_teleop.py
 ```
@@ -31,7 +31,7 @@ roslaunch teleop_youbot teleop_omnigrasper.launch
 Logicool F710なら「LT」を押しながらスティック操作で動かせる．
 なお他のjoypadの場合だと押すボタンが違う可能性があるため注意．
 
-##トラブルシューティング
+## トラブルシューティング
 * 非常停止ボタンが押されている
 * ```motor on```していない
  * [UDを起動する](UDを起動する)を参照して起動する
@@ -44,7 +44,7 @@ Logicool F710なら「LT」を押しながらスティック操作で動かせ�
 
 -----
 # 環境構築法
-##インストールするソフトウェア
+## インストールするソフトウェア
 * apt-get
  * ros-indigo-youbot-driver
  * ros-indigo-joystick-drivers ※
@@ -54,13 +54,13 @@ Logicool F710なら「LT」を押しながらスティック操作で動かせ�
 
 ※joypad(gamepad)操作用．
 
-##設定
+## 設定
 * /opt/ros_indigo/share/youbot_driver/config/
 
 このフォルダ内に設定ファイルがある.
 **基本的に設定ファイルを触る必要はない**が，一か所だけ変更が必要な部分があったため，記載しておく．
 
-###youbot_ethercat.cfg
+### youbot_ethercat.cfg
 ```
 [EtherCAT]
 EthernetDevice = eth1
@@ -75,7 +75,7 @@ ManipulatorJointControllerNameAlternative = TMCM-1610
 ```
 初期状態の際に，```EthernetDevice```をeth0からeth1に変更する必要があるかもしれない．
 
-##(参考)公式OS
+## (参考)公式OS
 [youbot store](http://www.youbot-store.com/developers/software/operating-systems/remastered-ubuntu-linux?c=24)
 にUbuntuのISOが配布されている(DLに登録が必要だが適当な捨てアドでOK)．
 特徴としては，最初からROSとyoubot用のROSパッケージが入っていることである．
