@@ -17,7 +17,7 @@
 * [座標管理](座標管理)
 * [Dynamixel (パンチルト機構)](Dynamixel)
 * [Kinect](Kinect)
-  * [SLAM](SLAM)
+  * [Visual SLAM](SLAM)
 * [LRF](LRF)
 * [プロジェクタ](プロジェクタ)
 * [youbot](youbot)
